@@ -1,0 +1,311 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "hdx_ethiopia_health_facilities"
+ },
+ "schema:name": "Ethiopia - Health Facilities",
+ "schema:version": "not stated by the publisher",
+ "schema:license": [
+  "http://www.opendefinition.org/licenses/cc-by"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "3iS"
+ },
+ "schema:url": "https://data.humdata.org/dataset/ethiopian-health-facilities",
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.humdata.org/dataset/0eddd032-1b41-4620-8c37-c6ae5e2fee8e/resource/99f6a92f-b850-4b31-9cd5-2e7fa5b8bfd2/download/ethiopian-health-facilities.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:crsAssumed": true,
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "Name",
+ "gaia:files": [
+  {
+   "gaia:path": "ethiopian-health-facilities.csv",
+   "gaia:sha256": "4e7c00e6cb4634e32563333ac5ae3f02f31b33f967e1d42d7ae7e71a05640a90"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "Id"
+   },
+   "geom_source_coding": {
+    "constant": "Ethiopia health facility Id (system not stated by the publisher)"
+   },
+   "geom_name": {
+    "column": "Name"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "Longitude",
+     "lat": "Latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Id",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Id",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Latitude",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Latitude",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "float8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Longitude",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Longitude",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "float8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Ownership",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Ownership",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_ethiopia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Ownership"
+     },
+     "value_source_value": {
+      "column": "Ownership"
+     },
+     "value_as_string": {
+      "column": "Ownership"
+     },
+     "attr_start_date": {
+      "constant": "2025-02-20"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/FacilityType",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FacilityType",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_ethiopia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FacilityType"
+     },
+     "value_source_value": {
+      "column": "Type"
+     },
+     "value_as_string": {
+      "column": "Type"
+     },
+     "attr_start_date": {
+      "constant": "2025-02-20"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/RegistrationStatus",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "RegistrationStatus",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_ethiopia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "RegistrationStatus"
+     },
+     "value_source_value": {
+      "column": "Status"
+     },
+     "value_as_string": {
+      "column": "Status"
+     },
+     "attr_start_date": {
+      "constant": "2025-02-20"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_ethiopia_health_facilities/var/Altitude",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Altitude",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "hdx_ethiopia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Altitude"
+     },
+     "value_source_value": {
+      "column": "Altitude"
+     },
+     "value_as_number": {
+      "column": "Altitude"
+     },
+     "attr_start_date": {
+      "constant": "2025-02-20"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Id"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.humdata.org/dataset/0eddd032-1b41-4620-8c37-c6ae5e2fee8e/resource/99f6a92f-b850-4b31-9cd5-2e7fa5b8bfd2/download/ethiopian-health-facilities.csv"
+  }
+ ]
+}

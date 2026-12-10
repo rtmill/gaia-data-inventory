@@ -1,0 +1,172 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_usaleep",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cdc_usaleep"
+ },
+ "schema:name": "U.S. Small-area Life Expectancy Estimates (USALEEP), national abridged (A) file",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NVSS/USALEEP/CSV/US_A.CSV"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_usaleep/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_usaleep"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "US_A.CSV",
+   "gaia:sha256": "cf39cd8364323b6bcc4695d15eacd7102d746b8f72778cd7510065ae25eb01c7"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_usaleep/var/Life%20expectancy%20at%20birth",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Life expectancy at birth",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Life expectancy at birth"
+     },
+     "value_source_value": {
+      "column": "e(0)"
+     },
+     "value_as_number": {
+      "column": "e(0)"
+     },
+     "attr_start_date": {
+      "constant": "2010-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Tract ID",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_usaleep/var/Standard%20error%20of%20life%20expectancy%20at%20birth",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Standard error of life expectancy at birth",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Standard error of life expectancy at birth"
+     },
+     "value_source_value": {
+      "column": "se(e(0))"
+     },
+     "value_as_number": {
+      "column": "se(e(0))"
+     },
+     "attr_start_date": {
+      "constant": "2010-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Tract ID",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NVSS/USALEEP/CSV/US_A.CSV"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "Tract ID"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Public domain per the CDC USALEEP page copyright note, as quoted in the sibling recipe us_cdc_usaleep_fl (the page itself answered 403 in this run)"
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_usda_ers_ruca_2020_tract"
+ },
+ "schema:name": "Rural-Urban Commuting Area (RUCA) codes, 2020, census tracts",
+ "schema:version": "RUCA 2020 (tract file also carries 2023 tract codes)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Department of Agriculture, Economic Research Service"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.ers.usda.gov/media/5443/2020-rural-urban-commuting-area-codes-census-tracts.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "encoding": "latin-1",
+  "columns_as_text": [
+   "TractFIPS20",
+   "TractFIPS23",
+   "CountyFIPS20",
+   "StateFIPS20"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "ruca2020_tract.csv",
+   "gaia:sha256": "e056ee1bcf387e39c220f20a506801030c1105351fa8a1bb814d0a686013a8a8"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/TractFIPS20",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TractFIPS20",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/Primary%20RUCA%20code%2C%202020%20%28PrimaryRUCA%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Primary RUCA code, 2020 (PrimaryRUCA)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "code 1-10, 99",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Primary RUCA code, 2020 (PrimaryRUCA)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "PrimaryRUCA"
+     },
+     "value_as_number": {
+      "column": "PrimaryRUCA"
+     },
+     "unit_source_value": {
+      "constant": "code 1-10, 99"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS20"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/Secondary%20RUCA%20code%2C%202020%20%28SecondaryRUCA%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Secondary RUCA code, 2020 (SecondaryRUCA)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "code",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Secondary RUCA code, 2020 (SecondaryRUCA)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "SecondaryRUCA"
+     },
+     "value_as_number": {
+      "column": "SecondaryRUCA"
+     },
+     "unit_source_value": {
+      "constant": "code"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS20"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/Urban%20core%20flag%20%28UrbanCore%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Urban core flag (UrbanCore)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "0/1",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Urban core flag (UrbanCore)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "UrbanCore"
+     },
+     "value_as_number": {
+      "column": "UrbanCore"
+     },
+     "unit_source_value": {
+      "constant": "0/1"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS20"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/Population%2C%202020%20%28Population%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Population, 2020 (Population)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "persons",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Population, 2020 (Population)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Population"
+     },
+     "value_as_number": {
+      "column": "Population"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS20"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_ruca_2020_tract/var/Population%20density%20%28PopDensity%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Population density (PopDensity)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Population density (PopDensity)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "PopDensity"
+     },
+     "value_as_number": {
+      "column": "PopDensity"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS20"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.ers.usda.gov/media/5443/2020-rural-urban-commuting-area-codes-census-tracts.csv"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "USDA ERS RUCA page (https://www.ers.usda.gov/data-products/rural-urban-commuting-area-codes) read 2026-12-10: no licence text found; inventory class public_domain_us_federal"
+ ]
+}

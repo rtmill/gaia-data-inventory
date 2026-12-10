@@ -1,0 +1,150 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "se_scb_deso"
+ },
+ "schema:name": "Demografiska statistikomraden (DeSO) 2025, Statistics Sweden",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2025",
+  "gaia:end": "2025"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://geodata.scb.se/geoserver/stat/wfs?service=WFS&REQUEST=GetFeature&version=1.1.0&TYPENAMES=stat:DeSO_2025&outputFormat=geopackage"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/3006"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "desokod",
+ "gaia:files": [
+  {
+   "gaia:path": "DeSO_2025.gpkg",
+   "gaia:sha256": "aeab7d21bc3ecaeff10e5eab5f2926fdb38fff8648880fe14b4c9766034c8120"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso/var/desokod",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "desokod",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso/var/regsokod",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "regsokod",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso/var/lanskod",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "lanskod",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/se_scb_deso/var/kommunkod",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "kommunkod",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "desokod"
+   },
+   "geom_source_coding": {
+    "constant": "DeSO code"
+   },
+   "geom_name": {
+    "column": "desokod"
+   }
+  }
+ },
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://geodata.scb.se/geoserver/stat/wfs?service=WFS&REQUEST=GetFeature&version=1.1.0&TYPENAMES=stat:DeSO_2025&outputFormat=geopackage"
+  }
+ ],
+ "gaia:placeKey": {
+  "system": "SCB DeSO",
+  "vintage": "2025"
+ },
+ "schema:conditionsOfAccess": [
+  "Licence not stated in the evidence read (see issues.json)"
+ ]
+}

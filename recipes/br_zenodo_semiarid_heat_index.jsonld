@@ -1,0 +1,343 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "br_zenodo_semiarid_heat_index"
+ },
+ "schema:name": "Heat Index for the Brazilian Semiarid 2000-2025: municipal mean and sd by month and UTC hour",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://zenodo.org/api/records/21049066/files/ic_municipal_288h.csv/content"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "ic_municipal_288h.csv",
+   "gaia:sha256": "824ebf79fe7645cd7f37ce57f77b45ab8f7fa5a2e4abfd802f970d2bb3294307"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/var/Heat%20Index%20climatology%202000-2025,%20mean,%20month%201%20hour%2015%20UTC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Heat Index climatology 2000-2025, mean, month 1 hour 15 UTC",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "br_2022_municipios_ibge"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Heat Index climatology 2000-2025, mean, month 1 hour 15 UTC"
+     },
+     "value_source_value": {
+      "column": "ic_mean"
+     },
+     "value_as_number": {
+      "column": "ic_mean"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_muni"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "month",
+      "equals": "1"
+     },
+     {
+      "column": "hour_utc",
+      "equals": "15"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/var/Heat%20Index%20climatology%202000-2025,%20mean,%20month%204%20hour%2015%20UTC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Heat Index climatology 2000-2025, mean, month 4 hour 15 UTC",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "br_2022_municipios_ibge"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Heat Index climatology 2000-2025, mean, month 4 hour 15 UTC"
+     },
+     "value_source_value": {
+      "column": "ic_mean"
+     },
+     "value_as_number": {
+      "column": "ic_mean"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_muni"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "month",
+      "equals": "4"
+     },
+     {
+      "column": "hour_utc",
+      "equals": "15"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/var/Heat%20Index%20climatology%202000-2025,%20mean,%20month%207%20hour%2015%20UTC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Heat Index climatology 2000-2025, mean, month 7 hour 15 UTC",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "br_2022_municipios_ibge"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Heat Index climatology 2000-2025, mean, month 7 hour 15 UTC"
+     },
+     "value_source_value": {
+      "column": "ic_mean"
+     },
+     "value_as_number": {
+      "column": "ic_mean"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_muni"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "month",
+      "equals": "7"
+     },
+     {
+      "column": "hour_utc",
+      "equals": "15"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/var/Heat%20Index%20climatology%202000-2025,%20mean,%20month%2010%20hour%2015%20UTC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Heat Index climatology 2000-2025, mean, month 10 hour 15 UTC",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "br_2022_municipios_ibge"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Heat Index climatology 2000-2025, mean, month 10 hour 15 UTC"
+     },
+     "value_source_value": {
+      "column": "ic_mean"
+     },
+     "value_as_number": {
+      "column": "ic_mean"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_muni"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "month",
+      "equals": "10"
+     },
+     {
+      "column": "hour_utc",
+      "equals": "15"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_zenodo_semiarid_heat_index/var/Heat%20Index%20climatology%202000-2025,%20spatial%20sd,%20month%201%20hour%2015%20UTC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Heat Index climatology 2000-2025, spatial sd, month 1 hour 15 UTC",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "br_2022_municipios_ibge"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Heat Index climatology 2000-2025, spatial sd, month 1 hour 15 UTC"
+     },
+     "value_source_value": {
+      "column": "ic_sd"
+     },
+     "value_as_number": {
+      "column": "ic_sd"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_muni"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "month",
+      "equals": "1"
+     },
+     {
+      "column": "hour_utc",
+      "equals": "15"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://zenodo.org/api/records/21049066/files/ic_municipal_288h.csv/content"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "code_muni"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "CC BY 4.0 (Zenodo record license cc-by-4.0)"
+ ]
+}

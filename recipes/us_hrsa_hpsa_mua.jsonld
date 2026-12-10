@@ -1,0 +1,249 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_hrsa_hpsa_mua"
+ },
+ "schema:name": "Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)",
+ "schema:version": "2026-11-20",
+ "schema:url": "https://data.hrsa.gov/topics/health-workforce/shortage-areas",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2002",
+  "gaia:end": "2026"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_PNTPC_SHP.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:files": [
+  {
+   "gaia:path": "HPSA_PNTPC_SHP_DET_CUR_VX.shp",
+   "gaia:sha256": "ce86345bb03760cf5fe87b9bef325d8d560729a3fe3fc3638928bdc7fb44eaef"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/var/HpsSrcID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HpsSrcID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/var/HpsNM",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HpsNM",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/var/HpsScore",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HpsScore",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_hrsa_hpsa_mua"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "HpsDgnDT",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "HpsScore"
+     },
+     "value_source_value": {
+      "column": "HpsScore"
+     },
+     "value_as_number": {
+      "column": "HpsScore"
+     },
+     "unit_source_value": {
+      "constant": "HPSA score"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "HpsSrcID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/var/HpsStatDes",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HpsStatDes",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_hrsa_hpsa_mua"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "HpsDgnDT",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "HpsStatDes"
+     },
+     "value_source_value": {
+      "column": "HpsStatDes"
+     },
+     "value_as_string": {
+      "column": "HpsStatDes"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "HpsSrcID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hrsa_hpsa_mua/var/HpsTypDes",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HpsTypDes",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_hrsa_hpsa_mua"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "HpsDgnDT",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "HpsTypDes"
+     },
+     "value_source_value": {
+      "column": "HpsTypDes"
+     },
+     "value_as_string": {
+      "column": "HpsTypDes"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "HpsSrcID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "HpsSrcID"
+   },
+   "geom_source_coding": {
+    "constant": "HPSA source id (HRSA)"
+   },
+   "geom_name": {
+    "fallback": [
+     "HpsNM",
+     "HpsSrcID"
+    ]
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_PNTPC_SHP.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "public domain (US federal), as recorded"
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ar_ba_radios_censales_2022"
+ },
+ "schema:name": "Radios censales 2022 (Buenos Aires province, via the provincial catalog)",
+ "schema:version": "2026-11-19",
+ "schema:license": [
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2022",
+  "gaia:end": "2022"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://catalogo.datos.gba.gob.ar/dataset/33b080d2-e369-4076-acd4-511db0e9bffb/resource/603ce4ba-a0da-429e-ae04-119f99556207/download/radios-censales-2022-shp.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022"
+  },
+  "schema:dateModified": "2026-11-19"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "NOMDEPTO",
+ "gaia:files": [
+  {
+   "gaia:path": "shp22/radios-censales.shp",
+   "gaia:sha256": "189c82d4224f747f2a8863ba844a392acd5ef8cd7a7c2a5352497320fbeb4aea"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022/var/LINK",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "LINK",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022/var/NOMDEPTO",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NOMDEPTO",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022/var/AREA",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "AREA",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ar_ba_radios_censales_2022"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "AREA"
+     },
+     "value_source_value": {
+      "column": "AREA"
+     },
+     "value_as_number": {
+      "column": "AREA"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LINK"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ar_ba_radios_censales_2022/var/PERIMETER_urban_composite_key",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PERIMETER_urban_composite_key",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ar_ba_radios_censales_2022"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PERIMETER_urban"
+     },
+     "value_source_value": {
+      "column": "PERIMETER"
+     },
+     "value_as_number": {
+      "column": "PERIMETER"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "PROV",
+        "pad": 2
+       },
+       {
+        "column": "DEPTO",
+        "pad": 3
+       },
+       {
+        "column": "FRAC",
+        "pad": 2
+       },
+       {
+        "column": "RADIO",
+        "pad": 2
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "TIPO",
+      "equals": "U"
+     }
+    ]
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "LINK"
+   },
+   "geom_source_coding": {
+    "constant": "INDEC LINK (prov+depto+frac+radio)"
+   },
+   "geom_name": {
+    "column": "NOMDEPTO"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-19",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://catalogo.datos.gba.gob.ar/dataset/33b080d2-e369-4076-acd4-511db0e9bffb/resource/603ce4ba-a0da-429e-ae04-119f99556207/download/radios-censales-2022-shp.zip"
+  }
+ ]
+}

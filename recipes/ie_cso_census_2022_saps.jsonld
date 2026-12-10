@@ -1,0 +1,296 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ie_cso_census_2022_saps"
+ },
+ "schema:name": "Census 2022 Small Area Population Statistics (SAPS), by Small Area, with urban-rural category",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.cso.ie/en/media/csoie/census/census2022/SAPS_2022_Small_Area_UR_171024.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "SAPS_2022_Small_Area_UR_171024.csv",
+   "gaia:sha256": "15f30f13a7ec638c02877b3909fba9256d218bd47b63c764312bf9ccd113e935"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/var/Census%202022:%20total%20population",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Census 2022: total population",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ie_2022_sa_cso_gen20m"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Census 2022: total population"
+     },
+     "value_source_value": {
+      "column": "T1_1AGETT"
+     },
+     "value_as_number": {
+      "column": "T1_1AGETT"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GUID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/var/Census%202022:%20private%20households",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Census 2022: private households",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ie_2022_sa_cso_gen20m"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Census 2022: private households"
+     },
+     "value_source_value": {
+      "column": "T6_1_TH"
+     },
+     "value_as_number": {
+      "column": "T6_1_TH"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GUID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/var/Census%202022:%20population%20aged%2015+%20by%20economic%20status,%20total",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Census 2022: population aged 15+ by economic status, total",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ie_2022_sa_cso_gen20m"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Census 2022: population aged 15+ by economic status, total"
+     },
+     "value_source_value": {
+      "column": "T8_1_TT"
+     },
+     "value_as_number": {
+      "column": "T8_1_TT"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GUID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/var/Census%202022:%20population%20aged%2015+%20by%20age%20education%20ceased,%20total",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Census 2022: population aged 15+ by age education ceased, total",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ie_2022_sa_cso_gen20m"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Census 2022: population aged 15+ by age education ceased, total"
+     },
+     "value_source_value": {
+      "column": "T10_1_TT"
+     },
+     "value_as_number": {
+      "column": "T10_1_TT"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GUID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ie_cso_census_2022_saps/var/Census%202022:%20persons%20with%20a%20disability,%20total",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Census 2022: persons with a disability, total",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ie_2022_sa_cso_gen20m"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Census 2022: persons with a disability, total"
+     },
+     "value_source_value": {
+      "column": "T12_1_T"
+     },
+     "value_as_number": {
+      "column": "T12_1_T"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GUID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.cso.ie/en/media/csoie/census/census2022/SAPS_2022_Small_Area_UR_171024.csv"
+  }
+ ],
+ "gaia:read": {
+  "encoding": "utf-8",
+  "columns_as_text": [
+   "GUID",
+   "GEOGID",
+   "GEOGDESC"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Not read: licence not stated on the page text read (inventory class open; not re-judged)"
+ ]
+}

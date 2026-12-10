@@ -1,0 +1,362 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "nl_cbs_100m_grid"
+ },
+ "schema:name": "Kaart van 100 meter bij 100 meter met statistieken",
+ "schema:version": "2026-11-21",
+ "schema:url": "https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-100-meter-bij-100-meter-met-statistieken",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2025",
+  "gaia:end": "2025"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://download.cbs.nl/vierkant/100/2026-cbs_vk100_2025_v1.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid"
+  },
+  "schema:dateModified": "2026-11-21"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/28992"
+ },
+ "gaia:geometryType": "polygon",
+ "gaia:placeKey": {
+  "system": "CBS 100 m square code (crs28992res100m: E and N of the square, in units of 100 m, in the Dutch RD grid)",
+  "vintage": "2025"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "cbs_vk100_2025_v1.gpkg",
+   "gaia:layer": "cbs_vk100_2025",
+   "gaia:sha256": "e472daa6562a7d8bd513aec3380f6b917470bae0144a472d0d876764f3c09413"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/crs28992res100m",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "crs28992res100m",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/aantal_inwoners",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "aantal_inwoners",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "nl_cbs_100m_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "aantal_inwoners"
+     },
+     "value_source_value": {
+      "column": "aantal_inwoners"
+     },
+     "value_as_number": {
+      "column": "aantal_inwoners"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "crs28992res100m"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99997",
+    "-99995"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/aantal_woningen",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "aantal_woningen",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "nl_cbs_100m_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "aantal_woningen"
+     },
+     "value_source_value": {
+      "column": "aantal_woningen"
+     },
+     "value_as_number": {
+      "column": "aantal_woningen"
+     },
+     "unit_source_value": {
+      "constant": "dwellings"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "crs28992res100m"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99997",
+    "-99995"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/gemiddelde_huishoudensgrootte",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "gemiddelde_huishoudensgrootte",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "nl_cbs_100m_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "gemiddelde_huishoudensgrootte"
+     },
+     "value_source_value": {
+      "column": "gemiddelde_huishoudensgrootte"
+     },
+     "value_as_number": {
+      "column": "gemiddelde_huishoudensgrootte"
+     },
+     "unit_source_value": {
+      "constant": "persons per household"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "crs28992res100m"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99997",
+    "-99995"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/gemiddelde_woz_waarde_woning",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "gemiddelde_woz_waarde_woning",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "nl_cbs_100m_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "gemiddelde_woz_waarde_woning"
+     },
+     "value_source_value": {
+      "column": "gemiddelde_woz_waarde_woning"
+     },
+     "value_as_number": {
+      "column": "gemiddelde_woz_waarde_woning"
+     },
+     "unit_source_value": {
+      "constant": "thousand euro (not stated on the page read)"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "crs28992res100m"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99997",
+    "-99995"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/nl_cbs_100m_grid/var/aantal_inwoners_65_jaar_en_ouder",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "aantal_inwoners_65_jaar_en_ouder",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "nl_cbs_100m_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "aantal_inwoners_65_jaar_en_ouder"
+     },
+     "value_source_value": {
+      "column": "aantal_inwoners_65_jaar_en_ouder"
+     },
+     "value_as_number": {
+      "column": "aantal_inwoners_65_jaar_en_ouder"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "crs28992res100m"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99997",
+    "-99995"
+   ]
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "crs28992res100m"
+   },
+   "geom_source_coding": {
+    "constant": "CBS 100 m square code (crs28992res100m)"
+   },
+   "geom_name": {
+    "column": "crs28992res100m"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://download.cbs.nl/vierkant/100/2026-cbs_vk100_2025_v1.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Stated by the publisher (https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-100-meter-bij-100-meter-met-statistieken, read 2026-12-09), heading \"Bronvermelding\": \"Publicatie van digitale geometrie is toegestaan, mits het CBS als bron worden vermeld.\" The page also says an explanatory document holds \"de voorwaarden voor het gebruik\" of the geometry and statistics; that document (https://www.cbs.nl/nl-nl/longread/diversen/2025/statistische-gegevens-per-vierkant-en-postcode-2022-2023-2024) was not read.",
+  "The CBS site copyright page (https://www.cbs.nl/nl-nl/over-ons/website/copyright, read 2026-12-09) names CC BY 4.0 for the content of the website unless otherwise stated; it does not mention this dataset, so it is not written as this data's licence."
+ ]
+}

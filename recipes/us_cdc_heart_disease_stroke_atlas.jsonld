@@ -1,0 +1,143 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_heart_disease_stroke_atlas",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cdc_heart_disease_stroke_atlas"
+ },
+ "schema:name": "Stroke Mortality Data Among US Adults (35+) by State/Territory and County, 2022-2024",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.cdc.gov/api/views/y5ii-knwc/rows.csv?accessType=DOWNLOAD"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_heart_disease_stroke_atlas/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_heart_disease_stroke_atlas"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "data.csv",
+   "gaia:sha256": "71bba020b46efcf07a2ae5195d0eb14711bfbe37da75de0f0c04c8d64787b26e"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_heart_disease_stroke_atlas/var/Stroke%20mortality%20rate,%20age-adjusted,%20spatially%20smoothed,%203-year%20average%20(per%20100,000)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Stroke mortality rate, age-adjusted, spatially smoothed, 3-year average (per 100,000)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Stroke mortality rate, age-adjusted, spatially smoothed, 3-year average (per 100,000)"
+     },
+     "value_source_value": {
+      "column": "Data_Value"
+     },
+     "value_as_number": {
+      "column": "Data_Value"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LocationID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "GeographicLevel",
+      "equals": "County"
+     },
+     {
+      "column": "Stratification1",
+      "equals": "Overall"
+     },
+     {
+      "column": "Stratification2",
+      "equals": "Overall"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.cdc.gov/api/views/y5ii-knwc/rows.csv?accessType=DOWNLOAD"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "LocationID"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Not stated in the Socrata view (licenseId null); CDC public data; inventory class public_domain_us_federal not re-judged"
+ ]
+}

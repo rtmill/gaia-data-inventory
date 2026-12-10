@@ -1,0 +1,323 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "global_ucdp_ged"
+ },
+ "schema:name": "UCDP Georeferenced Event Dataset (GED)",
+ "schema:version": "2026-11-20",
+ "schema:url": "https://ucdp.uu.se/downloads/",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "1989",
+  "gaia:end": "2025"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:read": {
+  "delimiter": ",",
+  "encoding": "utf-8"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "GEDEvent_v26_1.csv",
+   "gaia:sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/id",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "id",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/relid",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "relid",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/best",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "best",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "global_ucdp_ged"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "date_start",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_end_date": {
+      "column": "date_end",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "deaths_best"
+     },
+     "value_source_value": {
+      "column": "best"
+     },
+     "value_as_number": {
+      "column": "best"
+     },
+     "unit_source_value": {
+      "constant": "deaths"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/high",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "high",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "global_ucdp_ged"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "date_start",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_end_date": {
+      "column": "date_end",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "deaths_high"
+     },
+     "value_source_value": {
+      "column": "high"
+     },
+     "value_as_number": {
+      "column": "high"
+     },
+     "unit_source_value": {
+      "constant": "deaths"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/low",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "low",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "global_ucdp_ged"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "date_start",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_end_date": {
+      "column": "date_end",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "deaths_low"
+     },
+     "value_source_value": {
+      "column": "low"
+     },
+     "value_as_number": {
+      "column": "low"
+     },
+     "unit_source_value": {
+      "constant": "deaths"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/global_ucdp_ged/var/type_of_violence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "type_of_violence",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "global_ucdp_ged"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "date_start",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_end_date": {
+      "column": "date_end",
+      "date_format": "YYYY-MM-DD*"
+     },
+     "attr_source_value": {
+      "constant": "type_of_violence"
+     },
+     "value_source_value": {
+      "column": "type_of_violence"
+     },
+     "value_as_string": {
+      "column": "type_of_violence"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "id"
+   },
+   "geom_source_coding": {
+    "constant": "UCDP GED event id"
+   },
+   "geom_name": {
+    "fallback": [
+     "relid",
+     "id"
+    ]
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "longitude",
+     "lat": "latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "CC BY 4.0 (stated for all UCDP datasets; no URL on the page)"
+ ]
+}

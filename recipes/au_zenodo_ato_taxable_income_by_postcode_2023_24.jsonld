@@ -1,0 +1,298 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "au_zenodo_ato_taxable_income_by_postcode_2023_24"
+ },
+ "schema:name": "Taxable income, salary, rent, tax and super by postcode, Australia, 2023-24 (ATO via publicdata.au)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://zenodo.org/api/records/23123813/files/data.csv/content"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "data.csv",
+   "gaia:sha256": "5f4f567217a999c9f17445be4d99aadba6780fcc154c0823fae68f3a76beb96f"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/var/Median%20taxable%20income%20or%20loss%20(AUD)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median taxable income or loss (AUD)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_2021_poa_abs"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median taxable income or loss (AUD)"
+     },
+     "value_source_value": {
+      "column": "median_taxable_income_or_loss_aud"
+     },
+     "value_as_number": {
+      "column": "median_taxable_income_or_loss_aud"
+     },
+     "attr_start_date": {
+      "constant": "2023-07-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-06-30"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "postcode",
+        "pad": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/var/Average%20taxable%20income%20or%20loss%20(AUD)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Average taxable income or loss (AUD)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_2021_poa_abs"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Average taxable income or loss (AUD)"
+     },
+     "value_source_value": {
+      "column": "average_taxable_income_or_loss_aud"
+     },
+     "value_as_number": {
+      "column": "average_taxable_income_or_loss_aud"
+     },
+     "attr_start_date": {
+      "constant": "2023-07-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-06-30"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "postcode",
+        "pad": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/var/Median%20salary%20or%20wages%20(AUD)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median salary or wages (AUD)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_2021_poa_abs"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median salary or wages (AUD)"
+     },
+     "value_source_value": {
+      "column": "median_salary_or_wages_aud"
+     },
+     "value_as_number": {
+      "column": "median_salary_or_wages_aud"
+     },
+     "attr_start_date": {
+      "constant": "2023-07-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-06-30"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "postcode",
+        "pad": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/var/Median%20net%20tax%20(AUD)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median net tax (AUD)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_2021_poa_abs"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median net tax (AUD)"
+     },
+     "value_source_value": {
+      "column": "median_net_tax_aud"
+     },
+     "value_as_number": {
+      "column": "median_net_tax_aud"
+     },
+     "attr_start_date": {
+      "constant": "2023-07-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-06-30"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "postcode",
+        "pad": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_zenodo_ato_taxable_income_by_postcode_2023_24/var/Median%20super%20total%20accounts%20balance%20(AUD)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median super total accounts balance (AUD)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_2021_poa_abs"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median super total accounts balance (AUD)"
+     },
+     "value_source_value": {
+      "column": "median_super_total_accounts_balance_aud"
+     },
+     "value_as_number": {
+      "column": "median_super_total_accounts_balance_aud"
+     },
+     "attr_start_date": {
+      "constant": "2023-07-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-06-30"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "postcode",
+        "pad": 4
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://zenodo.org/api/records/23123813/files/data.csv/content"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "postcode"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "CC BY 2.5 AU (publicdata.json)"
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "br_ibge_malhas_territoriais"
+ },
+ "schema:name": "Malha Municipal Digital 2025: municípios do Brasil (BR_Municipios_2025)",
+ "schema:version": "2025",
+ "schema:license": [
+  "Use is subject to the IBGE methodological note \"Informações técnicas e legais para a utilização dos dados publicados\" (version 2025), which the LEIA-ME says the user accepts on download; the note itself was not read"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+ },
+ "schema:url": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2025-01-01",
+  "gaia:end": "2025-12-31"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4674"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "NM_MUN",
+ "gaia:boundaryLevel": "municipality",
+ "gaia:files": [
+  {
+   "gaia:path": "BR_Municipios_2025.shp",
+   "gaia:sha256": "840bbe6f73726ef9d1460ce49fdfe01a278935c41180d3c893e25ca21db083bd"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "CD_MUN"
+   },
+   "geom_source_coding": {
+    "constant": "CD_MUN, 7-digit municipality code (the code system is not named in the files read)"
+   },
+   "geom_name": {
+    "column": "NM_MUN"
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/CD_MUN",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "CD_MUN",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/NM_MUN",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NM_MUN",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/AreaKm2",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "AreaKm2",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "km2",
+   "gaia:attachesTo": [
+    "br_ibge_malhas_territoriais"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "AreaKm2"
+     },
+     "value_source_value": {
+      "column": "AREA_KM2"
+     },
+     "value_as_number": {
+      "column": "AREA_KM2"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "unit_source_value": {
+      "constant": "km2"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CD_MUN"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/StateName",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "StateName",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "br_ibge_malhas_territoriais"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "StateName"
+     },
+     "value_source_value": {
+      "column": "NM_UF"
+     },
+     "value_as_string": {
+      "column": "NM_UF"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CD_MUN"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/StateAbbreviation",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "StateAbbreviation",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "br_ibge_malhas_territoriais"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "StateAbbreviation"
+     },
+     "value_source_value": {
+      "column": "SIGLA_UF"
+     },
+     "value_as_string": {
+      "column": "SIGLA_UF"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CD_MUN"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/br_ibge_malhas_territoriais/var/RegionName",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "RegionName",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "br_ibge_malhas_territoriais"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "RegionName"
+     },
+     "value_source_value": {
+      "column": "NM_REGIAO"
+     },
+     "value_as_string": {
+      "column": "NM_REGIAO"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CD_MUN"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip"
+  }
+ ]
+}

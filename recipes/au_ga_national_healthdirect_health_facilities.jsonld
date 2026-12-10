@@ -1,0 +1,268 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "au_ga_national_healthdirect_health_facilities"
+ },
+ "schema:name": "National HealthDirect Health Facilities",
+ "schema:version": "not stated by the publisher",
+ "schema:license": [
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Geoscience Australia"
+ },
+ "schema:url": "https://ecat.ga.gov.au/geonetwork/srv/api/records/696d12c2-38c6-4afa-96b6-309a1ac9a50b",
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://d28rz98at9flks.cloudfront.net/149331/149331_01_1.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/7844"
+ },
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "ORGANISATION_NAME",
+ "gaia:read": {
+  "encoding": "utf-8-sig"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "149331_01_1.csv",
+   "gaia:sha256": "ffc715ace582340fab770b4bef8528b972d6fc1bd5fab6558bd6a4bbae699944"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "NHSD_SERVICE_ID"
+   },
+   "geom_source_coding": {
+    "constant": "NHSD service id (unique ID of the service at this site; Healthdirect National Health Services Directory)"
+   },
+   "geom_name": {
+    "column": "ORGANISATION_NAME"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "LONGITUDE",
+     "lat": "LATITUDE"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 7844
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/NHSD_SERVICE_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NHSD_SERVICE_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/ORGANISATION_NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ORGANISATION_NAME",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/GA_SOURCE_DATE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GA_SOURCE_DATE",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/GaClass",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GaClass",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:dateFormat": "YYYYMMDD",
+   "gaia:attachesTo": [
+    "au_ga_national_healthdirect_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "GaClass"
+     },
+     "value_source_value": {
+      "column": "GA_CLASS"
+     },
+     "value_as_string": {
+      "column": "GA_CLASS"
+     },
+     "attr_start_date": {
+      "column": "GA_SOURCE_DATE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NHSD_SERVICE_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/ServiceType",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ServiceType",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:dateFormat": "YYYYMMDD",
+   "gaia:attachesTo": [
+    "au_ga_national_healthdirect_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "ServiceType"
+     },
+     "value_source_value": {
+      "column": "NHSD_SERVICE_TYPE"
+     },
+     "value_as_string": {
+      "column": "NHSD_SERVICE_TYPE"
+     },
+     "attr_start_date": {
+      "column": "GA_SOURCE_DATE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NHSD_SERVICE_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_ga_national_healthdirect_health_facilities/var/OperationalStatus",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "OperationalStatus",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:dateFormat": "YYYYMMDD",
+   "gaia:attachesTo": [
+    "au_ga_national_healthdirect_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "OperationalStatus"
+     },
+     "value_source_value": {
+      "column": "OPERATIONALSTATUS"
+     },
+     "value_as_string": {
+      "column": "OPERATIONALSTATUS"
+     },
+     "attr_start_date": {
+      "column": "GA_SOURCE_DATE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NHSD_SERVICE_ID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://d28rz98at9flks.cloudfront.net/149331/149331_01_1.csv"
+  }
+ ]
+}

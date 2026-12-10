@@ -1,0 +1,278 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "au_figshare_health_service_travel_times_mb2021"
+ },
+ "schema:name": "Travel times and distances to health services in Australia, by 2021 mesh block",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://ndownloader.figshare.com/files/57536269"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "mb_2021_distances.csv",
+   "gaia:sha256": "80bd802fd8ea469991ca6d66b4b396375f03e69d2b81da3f8a0e82bab957512d"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/var/Travel%20time%20to%20nearest%20public%20hospital%20(hospital_public_duration)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Travel time to nearest public hospital (hospital_public_duration)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_abs_mesh_blocks_2021"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Travel time to nearest public hospital (hospital_public_duration)"
+     },
+     "value_source_value": {
+      "column": "hospital_public_duration"
+     },
+     "value_as_number": {
+      "column": "hospital_public_duration"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "MB_CODE21"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/var/Travel%20distance%20to%20nearest%20public%20hospital%20(hospital_public_distance)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Travel distance to nearest public hospital (hospital_public_distance)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_abs_mesh_blocks_2021"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Travel distance to nearest public hospital (hospital_public_distance)"
+     },
+     "value_source_value": {
+      "column": "hospital_public_distance"
+     },
+     "value_as_number": {
+      "column": "hospital_public_distance"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "MB_CODE21"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/var/Travel%20time%20to%20nearest%20GP%20(gp_duration)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Travel time to nearest GP (gp_duration)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_abs_mesh_blocks_2021"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Travel time to nearest GP (gp_duration)"
+     },
+     "value_source_value": {
+      "column": "gp_duration"
+     },
+     "value_as_number": {
+      "column": "gp_duration"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "MB_CODE21"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/var/Travel%20time%20to%20nearest%20emergency%20service%20(emergency_duration)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Travel time to nearest emergency service (emergency_duration)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_abs_mesh_blocks_2021"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Travel time to nearest emergency service (emergency_duration)"
+     },
+     "value_source_value": {
+      "column": "emergency_duration"
+     },
+     "value_as_number": {
+      "column": "emergency_duration"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "MB_CODE21"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_figshare_health_service_travel_times_mb2021/var/Travel%20time%20to%20nearest%20pharmacy%20(pharmacy_duration)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Travel time to nearest pharmacy (pharmacy_duration)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "au_abs_mesh_blocks_2021"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Travel time to nearest pharmacy (pharmacy_duration)"
+     },
+     "value_source_value": {
+      "column": "pharmacy_duration"
+     },
+     "value_as_number": {
+      "column": "pharmacy_duration"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "MB_CODE21"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://ndownloader.figshare.com/files/57536269"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "MB_CODE21"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "CC BY (figshare article license)"
+ ]
+}

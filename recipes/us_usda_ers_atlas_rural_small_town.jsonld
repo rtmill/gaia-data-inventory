@@ -1,0 +1,329 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_usda_ers_atlas_rural_small_town"
+ },
+ "schema:name": "Atlas of Rural and Small-Town America, Income file (county, ACS 2017-21)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www.ers.usda.gov/media/5776/download-the-data-in-csv.zip?v=97476"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "Income.csv",
+   "gaia:sha256": "2c48e4816d9f4ac8f05d953302fd037c29f96ac21f279eefaa4ca45ef6a8c398"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/var/Median%20household%20income,%202017-21%20(2021%20dollars)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median household income, 2017-21 (2021 dollars)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median household income, 2017-21 (2021 dollars)"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2017-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS",
+        "pad": 5
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Median_HH_Inc_ACS"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/var/Per%20capita%20income,%202017-21%20(2021%20dollars)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Per capita income, 2017-21 (2021 dollars)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Per capita income, 2017-21 (2021 dollars)"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2017-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS",
+        "pad": 5
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "PerCapitaInc"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/var/Poverty%20rate,%202017-21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Poverty rate, 2017-21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Poverty rate, 2017-21"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2017-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS",
+        "pad": 5
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Poverty_Rate_ACS"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/var/Deep%20poverty,%202017-21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Deep poverty, 2017-21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Deep poverty, 2017-21"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2017-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS",
+        "pad": 5
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Deep_Pov_All"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_atlas_rural_small_town/var/Poverty%20rate,%20children%200-17,%202017-21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Poverty rate, children 0-17, 2017-21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Poverty rate, children 0-17, 2017-21"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2017-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS",
+        "pad": 5
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Poverty_Rate_0_17_ACS"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.ers.usda.gov/media/5776/download-the-data-in-csv.zip?v=97476"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "FIPS"
+  ],
+  "encoding": "latin-1"
+ },
+ "schema:conditionsOfAccess": [
+  "Not read: no licence statement found in the files; inventory class public_domain_us_federal not re-judged"
+ ]
+}

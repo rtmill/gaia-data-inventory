@@ -1,0 +1,259 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_census_tiger_line"
+ },
+ "schema:name": "TIGER/Line Shapefiles 2026: Core Based Statistical Areas (national)",
+ "schema:version": "TIGER2026",
+ "schema:license": [
+  "Copyright protection is not available for any work of the United States Government (Title 17 U.S.C., Section 105), per the TIGER/Line 2026 technical documentation"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Census Bureau"
+ },
+ "schema:url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2026-01-01",
+  "gaia:end": "2026-12-31"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www2.census.gov/geo/tiger/TIGER2026/CBSA/tl_2026_us_cbsa.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4269"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "NAME",
+ "gaia:placeKey": {
+  "system": "Core based statistical area FIPS code (GEOID, 5 characters)",
+  "vintage": "OMB delineations announced 2023-07-21, TIGER2026"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "tl_2026_us_cbsa.shp",
+   "gaia:sha256": "b17f81bf843a384bac1f38272a1440c92bcf9262efc79c579c89c64b18ffa604"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "GEOID"
+   },
+   "geom_source_coding": {
+    "constant": "CBSA FIPS code (GEOID)"
+   },
+   "geom_name": {
+    "column": "NAME"
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/var/GEOID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GEOID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/var/NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NAME",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/var/LandArea",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "LandArea",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "m2",
+   "gaia:attachesTo": [
+    "us_census_tiger_line"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "LandArea"
+     },
+     "value_source_value": {
+      "column": "ALAND"
+     },
+     "value_as_number": {
+      "column": "ALAND"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "unit_source_value": {
+      "constant": "m2"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/var/WaterArea",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "WaterArea",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "m2",
+   "gaia:attachesTo": [
+    "us_census_tiger_line"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "WaterArea"
+     },
+     "value_source_value": {
+      "column": "AWATER"
+     },
+     "value_as_number": {
+      "column": "AWATER"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "unit_source_value": {
+      "constant": "m2"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_tiger_line/var/MetroMicroStatus",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MetroMicroStatus",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_census_tiger_line"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "MetroMicroStatus"
+     },
+     "value_source_value": {
+      "column": "MEMI"
+     },
+     "value_as_string": {
+      "column": "MEMI"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www2.census.gov/geo/tiger/TIGER2026/CBSA/tl_2026_us_cbsa.zip"
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_usda_snap_retailers_2005_2025"
+ },
+ "schema:name": "Historical SNAP Retailer Locator Data 2005-2025",
+ "schema:version": "current as of 2025-12-31",
+ "schema:url": "https://www.fns.usda.gov/snap/retailer-locator/data",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "USDA Food and Nutrition Service"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2005",
+  "gaia:end": "2025"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-retailer-locator-data2005-2025.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:crsAssumed": true,
+ "gaia:geometryType": "point",
+ "gaia:files": [
+  {
+   "gaia:path": "Historical SNAP Retailer Locator Data 2005-2025.csv",
+   "gaia:sha256": "872a6f814a63514a1f1b0c4517a90309a9fbb01d97d6e4dbb1e8b20421c08cce"
+  }
+ ],
+ "gaia:read": {
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "quote": "\"",
+  "columns_as_text": [
+   "Record ID",
+   "Zip Code",
+   "Zip4",
+   "Street Number"
+  ]
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/var/Record_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Record ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "int8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/var/Store_Name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Store Name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/var/store_type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "store_type",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_usda_snap_retailers_2005_2025"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Authorization Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_end_date": {
+      "column": "End Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_source_value": {
+      "constant": "store_type"
+     },
+     "value_source_value": {
+      "column": "Store Type"
+     },
+     "value_as_string": {
+      "column": "Store Type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Record ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/var/state",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "state",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_usda_snap_retailers_2005_2025"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Authorization Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_end_date": {
+      "column": "End Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_source_value": {
+      "constant": "state"
+     },
+     "value_source_value": {
+      "column": "State"
+     },
+     "value_as_string": {
+      "column": "State"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Record ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_snap_retailers_2005_2025/var/zip_code",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "zip_code",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_usda_snap_retailers_2005_2025"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Authorization Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_end_date": {
+      "column": "End Date",
+      "date_format": "M/D/YYYY"
+     },
+     "attr_source_value": {
+      "constant": "zip_code"
+     },
+     "value_source_value": {
+      "column": "Zip Code"
+     },
+     "value_as_string": {
+      "column": "Zip Code"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Record ID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": true,
+  "select": {
+   "geom_source_value": {
+    "column": "Record ID"
+   },
+   "geom_source_coding": {
+    "constant": "SNAP retailer record id"
+   },
+   "geom_name": {
+    "fallback": [
+     "Store Name",
+     "Record ID"
+    ]
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "Longitude",
+     "lat": "Latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  },
+  "where": [
+   {
+    "column": "Latitude",
+    "not_equals": "0"
+   },
+   {
+    "column": "Longitude",
+    "not_equals": "0"
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:conditionsOfAccess": [
+  "public domain (US federal), as recorded by the inventory"
+ ]
+}

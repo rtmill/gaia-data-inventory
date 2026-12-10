@@ -1,0 +1,398 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_census_cre_2024_tract"
+ },
+ "schema:name": "Community Resilience Estimates (CRE) 2024, tracts",
+ "schema:version": "CRE 2024 (file layout dated January 29, 2026)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Census Bureau"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www2.census.gov/programs-surveys/demo/datasets/community-resilience/2024/CRE_24_Tract.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "encoding": "latin-1",
+  "columns_as_text": [
+   "STATE",
+   "COUNTY",
+   "TRACT",
+   "CBSA"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "cre_tract.csv",
+   "gaia:sha256": "96cc212448582d558f54ada106bba7e457fc8fa7abdbfac33b5715036584fe00"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/STATE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "STATE",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/COUNTY",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COUNTY",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/TRACT",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TRACT",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/Total%20population%20for%20CRE%20%28POPUNI%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Total population for CRE (POPUNI)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "persons",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Total population for CRE (POPUNI)"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "value_source_value": {
+      "column": "POPUNI"
+     },
+     "value_as_number": {
+      "column": "POPUNI"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE"
+       },
+       {
+        "column": "COUNTY"
+       },
+       {
+        "column": "TRACT"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/Rate%20of%20individuals%20with%20zero%20components%20of%20social%20vulnerability%20%28PRED0_PE%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Rate of individuals with zero components of social vulnerability (PRED0_PE)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Rate of individuals with zero components of social vulnerability (PRED0_PE)"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "value_source_value": {
+      "column": "PRED0_PE"
+     },
+     "value_as_number": {
+      "column": "PRED0_PE"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE"
+       },
+       {
+        "column": "COUNTY"
+       },
+       {
+        "column": "TRACT"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/Rate%20of%20individuals%20with%20one-two%20components%20of%20social%20vulnerability%20%28PRED12_PE%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Rate of individuals with one-two components of social vulnerability (PRED12_PE)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Rate of individuals with one-two components of social vulnerability (PRED12_PE)"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "value_source_value": {
+      "column": "PRED12_PE"
+     },
+     "value_as_number": {
+      "column": "PRED12_PE"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE"
+       },
+       {
+        "column": "COUNTY"
+       },
+       {
+        "column": "TRACT"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/Rate%20of%20individuals%20with%20three%20or%20more%20components%20of%20social%20vulnerability%20%28PRED3_PE%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Rate of individuals with three or more components of social vulnerability (PRED3_PE)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Rate of individuals with three or more components of social vulnerability (PRED3_PE)"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "value_source_value": {
+      "column": "PRED3_PE"
+     },
+     "value_as_number": {
+      "column": "PRED3_PE"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE"
+       },
+       {
+        "column": "COUNTY"
+       },
+       {
+        "column": "TRACT"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_cre_2024_tract/var/Margin%20of%20error%20of%20the%20three-or-more%20rate%20%28PRED3_PM%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Margin of error of the three-or-more rate (PRED3_PM)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Margin of error of the three-or-more rate (PRED3_PM)"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "value_source_value": {
+      "column": "PRED3_PM"
+     },
+     "value_as_number": {
+      "column": "PRED3_PM"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE"
+       },
+       {
+        "column": "COUNTY"
+       },
+       {
+        "column": "TRACT"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www2.census.gov/programs-surveys/demo/datasets/community-resilience/2024/CRE_24_Tract.csv"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "U.S. Census Bureau CRE data page (https://www.census.gov/programs-surveys/community-resilience-estimates/data/datasets.html) and file layout read 2026-12-10: no licence text found; the layout carries a disclosure review statement (DRB approval CBDRB-FY26-036); inventory class public_domain_us_federal"
+ ]
+}

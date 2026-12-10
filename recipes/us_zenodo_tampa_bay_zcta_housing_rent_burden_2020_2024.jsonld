@@ -1,0 +1,293 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024"
+ },
+ "schema:name": "Tampa Bay ZIP Code (ZCTA) housing costs and rent burden, ACS 2020-2024",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://zenodo.org/api/records/22940611/files/tampa-bay-zip-housing-2024.csv/content"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "tampa-bay-zip-housing-2024.csv",
+   "gaia:sha256": "ee8f8c1950e0666a86f67374421dd28c04aedf780987f15696e514d7ce22bdeb"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/var/Median%20household%20income%20(dollars)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median household income (dollars)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median household income (dollars)"
+     },
+     "value_source_value": {
+      "column": "median_household_income"
+     },
+     "value_as_number": {
+      "column": "median_household_income"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/var/Median%20gross%20rent%20(dollars%20per%20month)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median gross rent (dollars per month)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median gross rent (dollars per month)"
+     },
+     "value_source_value": {
+      "column": "median_gross_rent"
+     },
+     "value_as_number": {
+      "column": "median_gross_rent"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/var/Median%20home%20value%20(dollars)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median home value (dollars)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median home value (dollars)"
+     },
+     "value_source_value": {
+      "column": "median_home_value"
+     },
+     "value_as_number": {
+      "column": "median_home_value"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/var/Renter%20share%20(percent)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Renter share (percent)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Renter share (percent)"
+     },
+     "value_source_value": {
+      "column": "renter_share_pct"
+     },
+     "value_as_number": {
+      "column": "renter_share_pct"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_tampa_bay_zcta_housing_rent_burden_2020_2024/var/Renters%20paying%2030%20percent%20or%20more%20of%20income%20(percent)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Renters paying 30 percent or more of income (percent)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Renters paying 30 percent or more of income (percent)"
+     },
+     "value_source_value": {
+      "column": "rent_burdened_30plus_pct"
+     },
+     "value_as_number": {
+      "column": "rent_burdened_30plus_pct"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://zenodo.org/api/records/22940611/files/tampa-bay-zip-housing-2024.csv/content"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "zip"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "https://creativecommons.org/licenses/by/4.0/ (Zenodo record license cc-by-4.0; README: CC BY 4.0)"
+ ]
+}

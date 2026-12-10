@@ -1,0 +1,129 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/gadm_41_lux_adm1",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "gadm_41_lux_adm1"
+ },
+ "schema:name": "GADM 4.1 Luxembourg level 1",
+ "schema:version": "2026-11-19",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2022",
+  "gaia:end": "2022"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://geodata.ucdavis.edu/gadm/gadm4.1/gpkg/gadm41_LUX.gpkg"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/gadm_41_lux_adm1/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gadm_41_lux_adm1"
+  },
+  "schema:dateModified": "2026-11-19"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "NAME_1",
+ "gaia:files": [
+  {
+   "gaia:path": "gadm41_LUX.gpkg",
+   "gaia:sha256": "bdafe270ae22751ad2359a6da55be53487d588af4ce745b00ce5d1d47415fdd8"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gadm_41_lux_adm1/var/GID_1",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GID_1",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gadm_41_lux_adm1/var/NAME_1",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NAME_1",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "GID_1"
+   },
+   "geom_source_coding": {
+    "constant": "GADM GID_1"
+   },
+   "geom_name": {
+    "column": "NAME_1"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-19",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/gpkg/gadm41_LUX.gpkg"
+  }
+ ],
+ "gaia:read": {
+  "source_crs": 4326
+ },
+ "schema:conditionsOfAccess": [
+  "free for academic and non-commercial use; redistribution and commercial use need permission"
+ ]
+}

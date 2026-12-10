@@ -1,0 +1,365 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ch_bfs_statpop_hectare"
+ },
+ "schema:name": "STATPOP - Population and households, hectare grid (GEOSTAT)",
+ "schema:version": "2026-11-21",
+ "schema:url": "https://statistik.admin.ch/en/asset/36171301",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2024",
+  "gaia:end": "2024"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36171301/master"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare"
+  },
+  "schema:dateModified": "2026-11-21"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/2056"
+ },
+ "gaia:geometryType": "point",
+ "gaia:placeKey": {
+  "system": "STATPOP hectare code RELI (first 4 digits of the E and N hectometre coordinates)",
+  "vintage": "2024"
+ },
+ "gaia:read": {
+  "delimiter": ";",
+  "quote": "\"",
+  "skip_lines": 0,
+  "encoding": "utf-8"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "STATPOP2024.csv",
+   "gaia:sha256": "af09dda6c013a30b5de1b567298fa7e791ff6fecb8339da1067eada3f217c053"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/RELI",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "RELI",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/RELI",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "RELI",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/BBTOT",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "BBTOT",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ch_bfs_statpop_hectare"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "BBTOT permanent resident population, total"
+     },
+     "value_source_value": {
+      "column": "BBTOT"
+     },
+     "value_as_number": {
+      "column": "BBTOT"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "RELI"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/BB12",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "BB12",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ch_bfs_statpop_hectare"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "BB12 foreign nationals, total"
+     },
+     "value_source_value": {
+      "column": "BB12"
+     },
+     "value_as_number": {
+      "column": "BB12"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "RELI"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/BBM19",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "BBM19",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ch_bfs_statpop_hectare"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "BBM19 men aged 90 and over"
+     },
+     "value_source_value": {
+      "column": "BBM19"
+     },
+     "value_as_number": {
+      "column": "BBM19"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "RELI"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/HPTOT",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HPTOT",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ch_bfs_statpop_hectare"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "HPTOT private households, total"
+     },
+     "value_source_value": {
+      "column": "HPTOT"
+     },
+     "value_as_number": {
+      "column": "HPTOT"
+     },
+     "unit_source_value": {
+      "constant": "households"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "RELI"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ch_bfs_statpop_hectare/var/HP01",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HP01",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ch_bfs_statpop_hectare"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "HP01 one-person households"
+     },
+     "value_source_value": {
+      "column": "HP01"
+     },
+     "value_as_number": {
+      "column": "HP01"
+     },
+     "unit_source_value": {
+      "constant": "households"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "RELI"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "RELI"
+   },
+   "geom_source_coding": {
+    "constant": "STATPOP hectare code RELI"
+   },
+   "geom_name": {
+    "column": "RELI"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "E_KOORD",
+     "lat": "N_KOORD"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 2056
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36171301/master"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Stated by the publisher on the dataset page (https://statistik.admin.ch/en/asset/36171301, read 2026-12-09): \"Terms of Use\": \"OPEN-BY\", \"Open use - Must provide the source\"; \"Copyright\": \"Federal Statistical Office\". The page names no licence address and the definition of OPEN-BY (opendata.swiss terms page) was not readable (HTTP 403)."
+ ]
+}

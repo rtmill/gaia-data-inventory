@@ -1,0 +1,270 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "asia_dataverse_manila_bangkok_jakarta_lst_grid"
+ },
+ "schema:name": "Metropolitan Manila 1 km grid: monthly LST 2000-2023 and environmental/socioeconomic variables (Dataverse DVN/PIR5GI)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/10185621?format=original"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "Manila.shp",
+   "gaia:sha256": "aac0058ceef6ad0ac919e3b78ff18d25a74f8f8478347f5d288c857f2868296e"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid/var/Mean%20land%20surface%20temperature%20(MOD21)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Mean land surface temperature (MOD21)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "asia_dataverse_manila_bangkok_jakarta_lst_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Mean land surface temperature (MOD21)"
+     },
+     "value_source_value": {
+      "column": "meanLST"
+     },
+     "value_as_number": {
+      "column": "meanLST"
+     },
+     "attr_start_date": {
+      "constant": "2000-02-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid/var/Gridded%20population%20sum",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Gridded population sum",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "asia_dataverse_manila_bangkok_jakarta_lst_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Gridded population sum"
+     },
+     "value_source_value": {
+      "column": "Popsum"
+     },
+     "value_as_number": {
+      "column": "Popsum"
+     },
+     "attr_start_date": {
+      "constant": "2000-02-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid/var/Night-time%20light%20sum",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Night-time light sum",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "asia_dataverse_manila_bangkok_jakarta_lst_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Night-time light sum"
+     },
+     "value_source_value": {
+      "column": "NTLsum"
+     },
+     "value_as_number": {
+      "column": "NTLsum"
+     },
+     "attr_start_date": {
+      "constant": "2000-02-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/asia_dataverse_manila_bangkok_jakarta_lst_grid/var/Extreme%20heat%20cluster%20flag",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Extreme heat cluster flag",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "asia_dataverse_manila_bangkok_jakarta_lst_grid"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Extreme heat cluster flag"
+     },
+     "value_source_value": {
+      "column": "EHcluster"
+     },
+     "value_as_number": {
+      "column": "EHcluster"
+     },
+     "attr_start_date": {
+      "constant": "2000-02-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "id"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/10185621?format=original"
+  }
+ ],
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/32651"
+ },
+ "gaia:geometryType": "polygon",
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "id"
+   },
+   "geom_source_coding": {
+    "constant": "grid cell id (numeric, no authority)"
+   },
+   "geom_name": {
+    "column": "id"
+   }
+  }
+ },
+ "gaia:labelColumn": "id",
+ "gaia:validity": {
+  "gaia:start": "2000",
+  "gaia:end": "2023"
+ },
+ "schema:conditionsOfAccess": [
+  "CC0 1.0 (Dataverse dataset licence field)"
+ ]
+}

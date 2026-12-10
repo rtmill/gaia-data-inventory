@@ -1,0 +1,272 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_eviction_lab"
+ },
+ "schema:name": "Eviction Lab: observed and validated tract eviction counts, 2000-2018 (proprietary, validated)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://eviction-lab-data-downloads.s3.amazonaws.com/data-for-analysis/tract_proprietary_valid_2000_2018_y2024m12.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "tract_proprietary_valid_2000_2018_y2024m12.csv",
+   "gaia:sha256": "809b7dbc406fbc29a7e097b554c99e00d698870450a48d788d54e09d0571ee77"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab/var/Eviction%20filings",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Eviction filings",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Eviction filings"
+     },
+     "value_source_value": {
+      "column": "filings"
+     },
+     "value_as_number": {
+      "column": "filings"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab/var/Eviction%20filing%20rate",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Eviction filing rate",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Eviction filing rate"
+     },
+     "value_source_value": {
+      "column": "filing_rate"
+     },
+     "value_as_number": {
+      "column": "filing_rate"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fips"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "filing_rate",
+      "not_equals": "Inf"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab/var/Households%20threatened%20with%20eviction",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Households threatened with eviction",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Households threatened with eviction"
+     },
+     "value_source_value": {
+      "column": "threatened"
+     },
+     "value_as_number": {
+      "column": "threatened"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_eviction_lab/var/Eviction%20judgements",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Eviction judgements",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2010_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Eviction judgements"
+     },
+     "value_source_value": {
+      "column": "judgements"
+     },
+     "value_as_number": {
+      "column": "judgements"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fips"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "judgements",
+      "not_equals": "NA"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://eviction-lab-data-downloads.s3.amazonaws.com/data-for-analysis/tract_proprietary_valid_2000_2018_y2024m12.csv"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "fips"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "https://opendatacommons.org/licenses/by/1-0/ (ODC-BY 1.0, stated on data-downloads.evictionlab.org)"
+ ]
+}

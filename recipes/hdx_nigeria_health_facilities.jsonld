@@ -1,0 +1,243 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "hdx_nigeria_health_facilities"
+ },
+ "schema:name": "Nigeria: Health facilities",
+ "schema:version": "not stated by the publisher",
+ "schema:license": [
+  "http://www.opendefinition.org/licenses/cc-by"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "HDX"
+ },
+ "schema:url": "https://data.humdata.org/dataset/nigeria-health-facilities",
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.humdata.org/dataset/3b4a119a-309c-4d3f-900f-18a1f6ca2dfa/resource/5a3bdd13-3ada-4bf4-ac38-643390bc0562/download/nigeriahealthfacilities.json"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "name",
+ "gaia:files": [
+  {
+   "gaia:path": "NigeriaHealthFacilities.json",
+   "gaia:sha256": "a190e07a9427089100455e38a4108107c0211949790f8dd7ac92122bf0e6d097"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "global_id"
+   },
+   "geom_source_coding": {
+    "constant": "Nigeria health facility global_id (UUID; system not stated by the publisher)"
+   },
+   "geom_name": {
+    "column": "name"
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/var/global_id",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "global_id",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/var/name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/var/FunctionalStatus",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FunctionalStatus",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_nigeria_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FunctionalStatus"
+     },
+     "value_source_value": {
+      "column": "functional_status"
+     },
+     "value_as_string": {
+      "column": "functional_status"
+     },
+     "attr_start_date": {
+      "constant": "2020-10-06"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "global_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/var/FacilityLevel",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FacilityLevel",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_nigeria_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FacilityLevel"
+     },
+     "value_source_value": {
+      "column": "type"
+     },
+     "value_as_string": {
+      "column": "type"
+     },
+     "attr_start_date": {
+      "constant": "2020-10-06"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "global_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_nigeria_health_facilities/var/FacilityCategory",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FacilityCategory",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_nigeria_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FacilityCategory"
+     },
+     "value_source_value": {
+      "column": "category"
+     },
+     "value_as_string": {
+      "column": "category"
+     },
+     "attr_start_date": {
+      "constant": "2020-10-06"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "global_id"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.humdata.org/dataset/3b4a119a-309c-4d3f-900f-18a1f6ca2dfa/resource/5a3bdd13-3ada-4bf4-ac38-643390bc0562/download/nigeriahealthfacilities.json"
+  }
+ ]
+}

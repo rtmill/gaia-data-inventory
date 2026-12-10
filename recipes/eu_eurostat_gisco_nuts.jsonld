@@ -1,0 +1,337 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "eu_gisco_nuts_2024_01m_4326_levl3"
+ },
+ "schema:name": "NUTS 2024 level 3 regions, 1:1 million, ETRS89 lat/lon (GISCO)",
+ "schema:version": "NUTS 2024",
+ "schema:url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Eurostat GISCO"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2024",
+  "gaia:end": "2024"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326.geojson"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "NAME_LATN",
+ "gaia:placeKey": {
+  "system": "NUTS",
+  "vintage": "2024"
+ },
+ "gaia:boundaryLevel": "NUTS level 3",
+ "gaia:files": [
+  {
+   "gaia:path": "NUTS_RG_01M_2024_4326.geojson",
+   "gaia:sha256": "b013441a23f5a29cd394c88f9f2621dea4e0fd5b18f0458dc708e48defd6aabb"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/NUTS_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NUTS_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/NAME_LATN",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NAME_LATN",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/LEVL_CODE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "LEVL_CODE",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/MOUNT_TYPE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MOUNT_TYPE",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "eu_gisco_nuts_2024_01m_4326_levl3"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "MOUNT_TYPE"
+     },
+     "value_source_value": {
+      "column": "MOUNT_TYPE"
+     },
+     "value_as_number": {
+      "column": "MOUNT_TYPE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "LEVL_CODE",
+      "equals": "3"
+     }
+    ]
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/URBN_TYPE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "URBN_TYPE",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "eu_gisco_nuts_2024_01m_4326_levl3"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "URBN_TYPE"
+     },
+     "value_source_value": {
+      "column": "URBN_TYPE"
+     },
+     "value_as_number": {
+      "column": "URBN_TYPE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "LEVL_CODE",
+      "equals": "3"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/COAST_TYPE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COAST_TYPE",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "eu_gisco_nuts_2024_01m_4326_levl3"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "COAST_TYPE"
+     },
+     "value_source_value": {
+      "column": "COAST_TYPE"
+     },
+     "value_as_number": {
+      "column": "COAST_TYPE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "LEVL_CODE",
+      "equals": "3"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_gisco_nuts_2024_01m_4326_levl3/var/EU_STAT",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EU_STAT",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "boolean",
+   "gaia:attachesTo": [
+    "eu_gisco_nuts_2024_01m_4326_levl3"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     },
+     "attr_source_value": {
+      "constant": "EU_STAT"
+     },
+     "value_source_value": {
+      "column": "EU_STAT"
+     },
+     "value_as_string": {
+      "column": "EU_STAT"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "LEVL_CODE",
+      "equals": "3"
+     }
+    ]
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "NUTS_ID"
+   },
+   "geom_source_coding": {
+    "constant": "NUTS_ID 2024"
+   },
+   "geom_name": {
+    "column": "NAME_LATN"
+   }
+  },
+  "where": [
+   {
+    "column": "LEVL_CODE",
+    "equals": "3"
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:conditionsOfAccess": [
+  "GISCO download provisions ('By downloading or using the data, you accept them'); EuroGeographics attribution; no licence URI"
+ ]
+}

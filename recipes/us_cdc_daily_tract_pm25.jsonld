@@ -1,0 +1,199 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cdc_daily_tract_pm25_2021_2022"
+ },
+ "schema:name": "Daily Census Tract-Level PM2.5 Concentrations, 2021-2022",
+ "schema:version": "Socrata view vpk8-vfhm (rows updated 1792624516)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "CDC National Environmental Public Health Tracking Network"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.cdc.gov/api/views/vpk8-vfhm/rows.csv?accessType=DOWNLOAD"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "statefips",
+   "countyfips",
+   "ctfips"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "rows.csv"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022/var/ctfips",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ctfips",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022/var/Mean%20estimated%2024-hour%20PM2.5%20concentration%20%28tract%2C%20day%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Mean estimated 24-hour PM2.5 concentration (tract, day)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Mean estimated 24-hour PM2.5 concentration (tract, day)"
+     },
+     "attr_start_date": {
+      "column": "date",
+      "date_format": "DDMONYYYY"
+     },
+     "attr_end_date": {
+      "column": "date",
+      "date_format": "DDMONYYYY"
+     },
+     "value_source_value": {
+      "column": "ds_pm_pred"
+     },
+     "value_as_number": {
+      "column": "ds_pm_pred"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ctfips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_daily_tract_pm25_2021_2022/var/Standard%20error%20of%20the%20estimated%20PM2.5%20concentration",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Standard error of the estimated PM2.5 concentration",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Standard error of the estimated PM2.5 concentration"
+     },
+     "attr_start_date": {
+      "column": "date",
+      "date_format": "DDMONYYYY"
+     },
+     "attr_end_date": {
+      "column": "date",
+      "date_format": "DDMONYYYY"
+     },
+     "value_source_value": {
+      "column": "ds_pm_stdd"
+     },
+     "value_as_number": {
+      "column": "ds_pm_stdd"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ctfips"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.cdc.gov/api/views/vpk8-vfhm/rows.csv?accessType=DOWNLOAD"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "CDC dataset description (Socrata view vpk8-vfhm): use \"for statistical reporting and analysis only\"; do not attempt to identify persons; further requirements in the description; read 2026-12-10. The Socrata licence field is empty."
+ ]
+}

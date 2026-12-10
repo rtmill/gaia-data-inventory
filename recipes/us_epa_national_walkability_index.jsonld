@@ -1,0 +1,355 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_epa_national_walkability_index_sld_csv"
+ },
+ "schema:name": "National Walkability Index (as carried in the Smart Location Database v3 csv, block groups)",
+ "schema:version": "Smart Location Database V3, January 2021 file",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Environmental Protection Agency"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://edg.epa.gov/EPADataCommons/public/OA/EPA_SmartLocationDatabase_V3_Jan_2021_Final.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "STATEFP",
+   "COUNTYFP",
+   "TRACTCE",
+   "BLKGRPCE"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "sld.csv",
+   "gaia:sha256": "24bbb2eed222f69f2cf5cbb89278864bd28eced8986bec2ba3d1458092ebab78"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/var/National%20Walkability%20Index%20score",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "National Walkability Index score",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "National Walkability Index score"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "value_source_value": {
+      "column": "NatWalkInd"
+     },
+     "value_as_number": {
+      "column": "NatWalkInd"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATEFP",
+        "pad": 2
+       },
+       {
+        "column": "COUNTYFP",
+        "pad": 3
+       },
+       {
+        "column": "TRACTCE",
+        "pad": 6
+       },
+       {
+        "column": "BLKGRPCE",
+        "pad": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/var/Employment%20and%20household%20mix%20%28D2A_EPHHM%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Employment and household mix (D2A_EPHHM)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Employment and household mix (D2A_EPHHM)"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "value_source_value": {
+      "column": "D2A_EPHHM"
+     },
+     "value_as_number": {
+      "column": "D2A_EPHHM"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATEFP",
+        "pad": 2
+       },
+       {
+        "column": "COUNTYFP",
+        "pad": 3
+       },
+       {
+        "column": "TRACTCE",
+        "pad": 6
+       },
+       {
+        "column": "BLKGRPCE",
+        "pad": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/var/Street%20intersection%20density%20%28D3B%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Street intersection density (D3B)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Street intersection density (D3B)"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "value_source_value": {
+      "column": "D3B"
+     },
+     "value_as_number": {
+      "column": "D3B"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATEFP",
+        "pad": 2
+       },
+       {
+        "column": "COUNTYFP",
+        "pad": 3
+       },
+       {
+        "column": "TRACTCE",
+        "pad": 6
+       },
+       {
+        "column": "BLKGRPCE",
+        "pad": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/var/Distance%20to%20nearest%20transit%20stop%20%28D4A%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Distance to nearest transit stop (D4A)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Distance to nearest transit stop (D4A)"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "value_source_value": {
+      "column": "D4A"
+     },
+     "value_as_number": {
+      "column": "D4A"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATEFP",
+        "pad": 2
+       },
+       {
+        "column": "COUNTYFP",
+        "pad": 3
+       },
+       {
+        "column": "TRACTCE",
+        "pad": 6
+       },
+       {
+        "column": "BLKGRPCE",
+        "pad": 1
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-99999"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_national_walkability_index_sld_csv/var/Total%20population%20%28TotPop%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Total population (TotPop)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Total population (TotPop)"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "value_source_value": {
+      "column": "TotPop"
+     },
+     "value_as_number": {
+      "column": "TotPop"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATEFP",
+        "pad": 2
+       },
+       {
+        "column": "COUNTYFP",
+        "pad": 3
+       },
+       {
+        "column": "TRACTCE",
+        "pad": 6
+       },
+       {
+        "column": "BLKGRPCE",
+        "pad": 1
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://edg.epa.gov/EPADataCommons/public/OA/EPA_SmartLocationDatabase_V3_Jan_2021_Final.csv"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "EPA Smart Location Mapping page https://www.epa.gov/smartgrowth/smart-location-mapping read 2026-12-10: no licence statement found on the page (data.gov record not reachable); inventory licence class \"open\", evidence \"not stated on data.gov\""
+ ]
+}

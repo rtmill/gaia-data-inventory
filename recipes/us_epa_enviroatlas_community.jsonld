@@ -1,0 +1,121 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_enviroatlas_community",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_epa_enviroatlas_community"
+ },
+ "schema:name": "EnviroAtlas Community Data (block-group metrics for selected communities)",
+ "schema:version": "2026-11-21",
+ "schema:url": "https://www.epa.gov/enviroatlas/data-download",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2010",
+  "gaia:end": "2010"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://enviroatlas.epa.gov/download/NBMA_metrics_Apr2020_CSV_Shapes.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_enviroatlas_community/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_enviroatlas_community"
+  },
+  "schema:dateModified": "2026-11-21"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/26919"
+ },
+ "gaia:geometryType": "polygon",
+ "gaia:placeKey": {
+  "system": "2010 Census block group id (12 digits)",
+  "vintage": "2010"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "NBMA_metrics_Apr2020_CSV_Shapes/ShapeFiles/NBMA_BG.shp",
+   "gaia:sha256": "1dca1e06650829df64a81692d115a0c9f9932cc456807873c2df3dc722b9e00b"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_enviroatlas_community/var/bgrp",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "bgrp",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "bgrp"
+   },
+   "geom_source_coding": {
+    "constant": "2010 Census block group id (state+county+tract+block group)"
+   },
+   "geom_name": {
+    "column": "bgrp"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://enviroatlas.epa.gov/download/NBMA_metrics_Apr2020_CSV_Shapes.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Stated in the data's own metadata (NBMA_BG_Pop.xml distributed with the data, read 2026-12-09 from the downloaded copy): access constraints \"None.\"; use constraints \"None. Please check sources, scale, accuracy, currentness and other available information. Please confirm that you are using the most recent copy of both data and metadata. Acknowledgement of the EPA would be appreciated.\"; distribution liability: https://edg.epa.gov/EPA_Data_License.htm.",
+  "That page (EPA Standard Open Data License, read 2026-12-09): \"all data produced by the U.S EPA is by default in the public domain\"; \"no warranty expressed or implied is made regarding the accuracy or utility of the data\"; it links the U.S. Public Domain label 1.0 (http://www.usa.gov/publicdomain/label/1.0/). Written as conditions, not as a licence address, because the metadata names the page under distribution liability."
+ ]
+}

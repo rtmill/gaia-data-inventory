@@ -1,0 +1,330 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cdc_places_tract_2025"
+ },
+ "schema:name": "PLACES: Census Tract Data (GIS Friendly Format), 2025 release",
+ "schema:version": "2025 release (Socrata view yjkw-uj5s)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Centers for Disease Control and Prevention, National Center for Chronic Disease Prevention and Health Promotion, Division of Population Health"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.cdc.gov/api/views/yjkw-uj5s/rows.csv?accessType=DOWNLOAD"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "TractFIPS",
+   "CountyFIPS"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "tract2025.csv",
+   "gaia:sha256": "d6db01cef81316fb32b9ef97228db1921c2914398c69803b72951c2b9a906481"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/TractFIPS",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TractFIPS",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/Diagnosed%20diabetes%20among%20adults%2C%20crude%20prevalence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Diagnosed diabetes among adults, crude prevalence",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Diagnosed diabetes among adults, crude prevalence"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "DIABETES_CrudePrev"
+     },
+     "value_as_number": {
+      "column": "DIABETES_CrudePrev"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/Current%20cigarette%20smoking%20among%20adults%2C%20crude%20prevalence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Current cigarette smoking among adults, crude prevalence",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Current cigarette smoking among adults, crude prevalence"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "CSMOKING_CrudePrev"
+     },
+     "value_as_number": {
+      "column": "CSMOKING_CrudePrev"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/Lack%20of%20health%20insurance%20among%20adults%2018-64%2C%20crude%20prevalence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Lack of health insurance among adults 18-64, crude prevalence",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Lack of health insurance among adults 18-64, crude prevalence"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "ACCESS2_CrudePrev"
+     },
+     "value_as_number": {
+      "column": "ACCESS2_CrudePrev"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/Obesity%20among%20adults%2C%20crude%20prevalence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Obesity among adults, crude prevalence",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Obesity among adults, crude prevalence"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "OBESITY_CrudePrev"
+     },
+     "value_as_number": {
+      "column": "OBESITY_CrudePrev"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_places_tract_2025/var/Depression%20among%20adults%2C%20crude%20prevalence",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Depression among adults, crude prevalence",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Depression among adults, crude prevalence"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "DEPRESSION_CrudePrev"
+     },
+     "value_as_number": {
+      "column": "DEPRESSION_CrudePrev"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "TractFIPS"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.cdc.gov/api/views/yjkw-uj5s/rows.csv?accessType=DOWNLOAD"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Socrata view record (https://data.cdc.gov/api/views/yjkw-uj5s.json): license Public Domain (licenseId PUBLIC_DOMAIN), read 2026-12-10"
+ ]
+}

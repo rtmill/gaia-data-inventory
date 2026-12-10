@@ -1,0 +1,132 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_eurostat_material_social_deprivation_nuts2",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "eu_eurostat_material_social_deprivation_nuts2"
+ },
+ "schema:name": "Material and social deprivation rate by NUTS 2 region (Eurostat ilc_mdsd08)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_mdsd08?format=SDMX-CSV&compressed=false"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_eurostat_material_social_deprivation_nuts2/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_eurostat_material_social_deprivation_nuts2"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "ilc_mdsd08.csv",
+   "gaia:sha256": "49cdda906c8df537332a36d659c6e936c1923393f9484a7218c0a4f4c7bf30be"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_eurostat_material_social_deprivation_nuts2/var/Material%20and%20social%20deprivation%20rate%20(percent%20of%20persons)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Material and social deprivation rate (percent of persons)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2024_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Material and social deprivation rate (percent of persons)"
+     },
+     "value_source_value": {
+      "column": "OBS_VALUE"
+     },
+     "value_as_number": {
+      "column": "OBS_VALUE"
+     },
+     "qualifier_source_value": {
+      "column": "OBS_FLAG"
+     },
+     "unit_source_value": {
+      "column": "unit"
+     },
+     "attr_start_date": {
+      "column": "TIME_PERIOD",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "TIME_PERIOD",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geo"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_mdsd08?format=SDMX-CSV&compressed=false"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Not read: Eurostat page text is a script shell; Eurostat reuse policy not read (inventory licence class kept)"
+ ]
+}

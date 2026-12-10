@@ -1,0 +1,335 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_2024_county_uic"
+ },
+ "schema:name": "Urban Influence Codes 2024",
+ "schema:version": "2026-11-19",
+ "schema:license": [
+  "https://creativecommons.org/publicdomain/mark/1.0/"
+ ],
+ "gaia:representation": "table",
+ "gaia:validity": {
+  "gaia:start": "2024",
+  "gaia:end": "2024"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.ers.usda.gov/media/6182/2024-urban-influence-codes.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic"
+  },
+  "schema:dateModified": "2026-11-19"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "2024-urban-influence-codes.csv"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/FIPS-UIC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FIPS-UIC",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/UIC_2024",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "UIC_2024",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2023_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "UIC_2024"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS-UIC"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "UIC_2024"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/Population_2020",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Population_2020",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2023_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Population_2020"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS-UIC"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Population_2020"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/UIC_2024_description",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "UIC_2024_description",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2023_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "UIC_2024_description"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_string": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS-UIC"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "Description"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/UIC_2024_code_as_string",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "UIC_2024_code_as_string",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2023_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "UIC_2024_code"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_string": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS-UIC"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "UIC_2024"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_2024_county_uic/var/UIC_2024_CT",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "UIC_2024_CT",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2023_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "UIC_2024_CT"
+     },
+     "value_source_value": {
+      "column": "Value"
+     },
+     "value_as_number": {
+      "column": "Value"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "FIPS-UIC"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "Attribute",
+      "equals": "UIC_2024"
+     },
+     {
+      "column": "State",
+      "equals": "CT"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-19",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.ers.usda.gov/media/6182/2024-urban-influence-codes.csv"
+  }
+ ]
+}

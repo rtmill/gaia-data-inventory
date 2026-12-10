@@ -1,0 +1,259 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "hdx_somalia_health_facilities"
+ },
+ "schema:name": "Somalia - Health Facilities",
+ "schema:version": "not stated by the publisher",
+ "schema:license": [
+  "http://creativecommons.org/licenses/by/3.0/igo/legalcode"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "World Health Organization"
+ },
+ "schema:url": "https://data.humdata.org/dataset/somalia-health-facilities-data",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2022-10-02",
+  "gaia:end": "2023-10-02"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://data.humdata.org/dataset/9fd710d4-ab87-43c9-b6da-39847af345b1/resource/bfb6c632-416e-49ea-a3f0-5eba3af3ab48/download/who_health_sites.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "facility_n",
+ "gaia:read": {
+  "encoding": "UTF-8"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "WHO_health_sites.shp",
+   "gaia:sha256": "25a358a3232a03b8b32becf45385bb0a28c5ce9ffe96fc147f8ac35e74d27df8"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "fid"
+   },
+   "geom_source_coding": {
+    "constant": "fid: row number of the WFS shapefile export (no facility code is stated by the publisher)"
+   },
+   "geom_name": {
+    "column": "facility_n"
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/var/fid",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "fid",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "int4"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/var/facility_n",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "facility_n",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/var/FacilityType",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FacilityType",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_somalia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FacilityType"
+     },
+     "value_source_value": {
+      "column": "facility_t"
+     },
+     "value_as_string": {
+      "column": "facility_t"
+     },
+     "attr_start_date": {
+      "constant": "2022-10-02"
+     },
+     "attr_end_date": {
+      "constant": "2023-10-02"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/var/Ownership",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Ownership",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_somalia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Ownership"
+     },
+     "value_source_value": {
+      "column": "Ownership"
+     },
+     "value_as_string": {
+      "column": "Ownership"
+     },
+     "attr_start_date": {
+      "constant": "2022-10-02"
+     },
+     "attr_end_date": {
+      "constant": "2023-10-02"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/hdx_somalia_health_facilities/var/LocationSource",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "LocationSource",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "hdx_somalia_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "LocationSource"
+     },
+     "value_source_value": {
+      "column": "ll_source"
+     },
+     "value_as_string": {
+      "column": "ll_source"
+     },
+     "attr_start_date": {
+      "constant": "2022-10-02"
+     },
+     "attr_end_date": {
+      "constant": "2023-10-02"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "fid"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.humdata.org/dataset/9fd710d4-ab87-43c9-b6da-39847af345b1/resource/bfb6c632-416e-49ea-a3f0-5eba3af3ab48/download/who_health_sites.zip"
+  }
+ ]
+}

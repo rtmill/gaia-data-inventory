@@ -1,0 +1,298 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_zenodo_ca_zip_der_equity_panel_2023"
+ },
+ "schema:name": "ZIP-code-level panel of rooftop solar, battery storage, EV charging, energy burden and ACS demographics, California 2023",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://zenodo.org/api/records/23784684/files/zenodo-bundle.zip/content"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "data/combined_der_dataset_w_controls_predictors.csv",
+   "gaia:sha256": "2a66196730ff5f8edcbb7dafeba1051285bd1204370b4f816eb1189b528b7315"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/var/Rooftop%20solar%20PV%20capacity%20(DC)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Rooftop solar PV capacity (DC)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Rooftop solar PV capacity (DC)"
+     },
+     "value_source_value": {
+      "column": "PV_system_size_DC"
+     },
+     "value_as_number": {
+      "column": "PV_system_size_DC"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip_code",
+        "pad": 5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/var/EV%20chargers,%20total",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EV chargers, total",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "EV chargers, total"
+     },
+     "value_source_value": {
+      "column": "total_chargers"
+     },
+     "value_as_number": {
+      "column": "total_chargers"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip_code",
+        "pad": 5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/var/Battery%20storage%20capacity%20(MW)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Battery storage capacity (MW)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Battery storage capacity (MW)"
+     },
+     "value_source_value": {
+      "column": "storage_capacity_mw"
+     },
+     "value_as_number": {
+      "column": "storage_capacity_mw"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip_code",
+        "pad": 5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/var/Median%20household%20income%20(ACS%202023)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median household income (ACS 2023)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median household income (ACS 2023)"
+     },
+     "value_source_value": {
+      "column": "median_household_income"
+     },
+     "value_as_number": {
+      "column": "median_household_income"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip_code",
+        "pad": 5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_zenodo_ca_zip_der_equity_panel_2023/var/Energy%20burden%20(percent)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Energy burden (percent)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Energy burden (percent)"
+     },
+     "value_source_value": {
+      "column": "energy_burden_pct"
+     },
+     "value_as_number": {
+      "column": "energy_burden_pct"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip_code",
+        "pad": 5
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://zenodo.org/api/records/23784684/files/zenodo-bundle.zip/content"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "zip_code"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "https://creativecommons.org/licenses/by/4.0/ (Zenodo record license cc-by-4.0)"
+ ]
+}

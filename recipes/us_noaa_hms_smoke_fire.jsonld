@@ -1,0 +1,369 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_noaa_hms_fire_points_20261119"
+ },
+ "schema:name": "HMS fire points, daily file hms_fire20261119",
+ "schema:version": "not stated by the publisher",
+ "schema:url": "https://www.ospo.noaa.gov/products/land/hms.html",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "NOAA OSPO"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2026-11-19",
+  "gaia:end": "2026-11-20"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Fire_Points/Shapefile/2026/11/hms_fire20261119.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:files": [
+  {
+   "gaia:path": "hms_fire20261119.shp",
+   "gaia:sha256": "4c5a0aa66b30a4d5b455dd0199b2fd3a8891b2f763c59550fcaab629df83d5a6"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Lon",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Lon",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "float8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Lat",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Lat",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "float8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Satellite",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Satellite",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/FRP",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FRP",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_noaa_hms_fire_points_20261119"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-19"
+     },
+     "attr_end_date": {
+      "constant": "2026-11-20"
+     },
+     "attr_source_value": {
+      "constant": "FRP"
+     },
+     "value_source_value": {
+      "column": "FRP"
+     },
+     "value_as_number": {
+      "column": "FRP"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "YearDay"
+       },
+       {
+        "column": "Time"
+       },
+       {
+        "column": "Satellite"
+       },
+       {
+        "column": "Lon"
+       },
+       {
+        "column": "Lat"
+       }
+      ],
+      "separator": "|"
+     }
+    }
+   },
+   "gaia:missing": [
+    "-999.0"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Method",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Method",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_noaa_hms_fire_points_20261119"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-19"
+     },
+     "attr_end_date": {
+      "constant": "2026-11-20"
+     },
+     "attr_source_value": {
+      "constant": "Method"
+     },
+     "value_source_value": {
+      "column": "Method"
+     },
+     "value_as_string": {
+      "column": "Method"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "YearDay"
+       },
+       {
+        "column": "Time"
+       },
+       {
+        "column": "Satellite"
+       },
+       {
+        "column": "Lon"
+       },
+       {
+        "column": "Lat"
+       }
+      ],
+      "separator": "|"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Satellite_name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Satellite_name",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_noaa_hms_fire_points_20261119"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-19"
+     },
+     "attr_end_date": {
+      "constant": "2026-11-20"
+     },
+     "attr_source_value": {
+      "constant": "Satellite_name"
+     },
+     "value_source_value": {
+      "column": "Satellite"
+     },
+     "value_as_string": {
+      "column": "Satellite"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "YearDay"
+       },
+       {
+        "column": "Time"
+       },
+       {
+        "column": "Satellite"
+       },
+       {
+        "column": "Lon"
+       },
+       {
+        "column": "Lat"
+       }
+      ],
+      "separator": "|"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_hms_fire_points_20261119/var/Ecosystem",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Ecosystem",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_noaa_hms_fire_points_20261119"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-19"
+     },
+     "attr_end_date": {
+      "constant": "2026-11-20"
+     },
+     "attr_source_value": {
+      "constant": "Ecosystem"
+     },
+     "value_source_value": {
+      "column": "Ecosystem"
+     },
+     "value_as_number": {
+      "column": "Ecosystem"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "YearDay"
+       },
+       {
+        "column": "Time"
+       },
+       {
+        "column": "Satellite"
+       },
+       {
+        "column": "Lon"
+       },
+       {
+        "column": "Lat"
+       }
+      ],
+      "separator": "|"
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "key": {
+     "parts": [
+      {
+       "column": "YearDay"
+      },
+      {
+       "column": "Time"
+      },
+      {
+       "column": "Satellite"
+      },
+      {
+       "column": "Lon"
+      },
+      {
+       "column": "Lat"
+      }
+     ],
+     "separator": "|"
+    }
+   },
+   "geom_source_coding": {
+    "constant": "HMS detection (yearday|time|satellite|lon|lat)"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:conditionsOfAccess": [
+  "public_domain_us_federal"
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/au_publicdata_sa_private_hospitals",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "au_publicdata_sa_private_hospitals"
+ },
+ "schema:name": "South Australia private hospital locations (SA Health, via publicdata.au)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://publicdata.au/d/sa-private-hospitals/v/2026-06-28/data.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/au_publicdata_sa_private_hospitals/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_publicdata_sa_private_hospitals"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "data.csv",
+   "gaia:sha256": "f7355c5bb0a5457aee7a9a27ca745b7b18f9bd2890f4a24c63149b6a3226478b"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/au_publicdata_sa_private_hospitals/var/Hospital%20type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Hospital type",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "au_publicdata_sa_private_hospitals"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Hospital type"
+     },
+     "value_source_value": {
+      "column": "type"
+     },
+     "value_as_string": {
+      "column": "type"
+     },
+     "attr_start_date": {
+      "constant": "2026-06-28"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "name"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://publicdata.au/d/sa-private-hospitals/v/2026-06-28/data.csv"
+  }
+ ],
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/7844"
+ },
+ "gaia:geometryType": "point",
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "name"
+   },
+   "geom_source_coding": {
+    "constant": "hospital name (no identifier column; names assumed unique)"
+   },
+   "geom_name": {
+    "column": "name"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "longitude",
+     "lat": "latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 7844
+   }
+  }
+ },
+ "gaia:labelColumn": "name",
+ "gaia:validity": {
+  "gaia:start": "2026",
+  "gaia:end": "2026"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "postcode"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "CC BY 4.0 (publicdata.au page: Published by SA Health under CC BY 4.0)"
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "it_istat_basi_territoriali"
+ },
+ "schema:name": "Basi territoriali e variabili censuarie (sezioni di censimento)",
+ "schema:version": "2026-11-20",
+ "schema:url": "https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2021-01-01",
+  "gaia:end": "2021-12-31"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/ASC_21.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/32632"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:placeKey": {
+  "system": "ISTAT census section",
+  "vintage": "2021"
+ },
+ "gaia:read": {
+  "encoding": "ISO-8859-1"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "SHP/R02_21_WGS84.shp",
+   "gaia:sha256": "222a90516df9397cfcdc5e0eb028940fe7e5cf382d8cd996ce163397cc88832b"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/var/SEZ21_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "SEZ21_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/var/SEZ21_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "SEZ21_ID",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/var/POP21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "POP21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "it_istat_basi_territoriali"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     },
+     "attr_source_value": {
+      "constant": "POP21"
+     },
+     "value_source_value": {
+      "column": "POP21"
+     },
+     "value_as_number": {
+      "column": "POP21"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "SEZ21_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/var/FAM21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FAM21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "it_istat_basi_territoriali"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     },
+     "attr_source_value": {
+      "constant": "FAM21"
+     },
+     "value_source_value": {
+      "column": "FAM21"
+     },
+     "value_as_number": {
+      "column": "FAM21"
+     },
+     "unit_source_value": {
+      "constant": "households"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "SEZ21_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/it_istat_basi_territoriali/var/EDI21",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EDI21",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "it_istat_basi_territoriali"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     },
+     "attr_source_value": {
+      "constant": "EDI21"
+     },
+     "value_source_value": {
+      "column": "EDI21"
+     },
+     "value_as_number": {
+      "column": "EDI21"
+     },
+     "unit_source_value": {
+      "constant": "residential buildings"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "SEZ21_ID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "SEZ21_ID"
+   },
+   "geom_source_coding": {
+    "constant": "ISTAT census section id 2021 (SEZ21_ID: PRO_COM + section code)"
+   },
+   "geom_name": {
+    "column": "SEZ21_ID"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/ASC_21.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "CC BY 4.0 (Licenza CC-by Creative Commons 4.0, no URL in the line read)"
+ ]
+}

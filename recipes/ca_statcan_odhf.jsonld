@@ -1,0 +1,280 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ca_statcan_odhf"
+ },
+ "schema:name": "The Open Database of Healthcare Facilities (ODHF)",
+ "schema:version": "2026-11-20",
+ "schema:url": "https://www.statcan.gc.ca/en/lode/databases/odhf",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2019",
+  "gaia:end": "2020"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www150.statcan.gc.ca/n1/en/pub/13-26-0001/2020001/ODHF_v1.1.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:crsAssumed": true,
+ "gaia:geometryType": "point",
+ "gaia:read": {
+  "encoding": "cp1252"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "odhf_v1.1.csv",
+   "gaia:sha256": "6b93af828f344bab88f1521be2d343d453f1a70adbe0e0911c2c7bca1cab4ebe"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/var/index",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "index",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/var/facility_name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "facility_name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/var/odhf_facility_type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "odhf_facility_type",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ca_statcan_odhf"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2019-11-01"
+     },
+     "attr_source_value": {
+      "constant": "odhf_facility_type"
+     },
+     "value_source_value": {
+      "column": "odhf_facility_type"
+     },
+     "value_as_string": {
+      "column": "odhf_facility_type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "index"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "latitude",
+      "not_empty": true
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/var/source_facility_type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "source_facility_type",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ca_statcan_odhf"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2019-11-01"
+     },
+     "attr_source_value": {
+      "constant": "source_facility_type"
+     },
+     "value_source_value": {
+      "column": "source_facility_type"
+     },
+     "value_as_string": {
+      "column": "source_facility_type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "index"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "latitude",
+      "not_empty": true
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ca_statcan_odhf/var/provider",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "provider",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ca_statcan_odhf"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2019-11-01"
+     },
+     "attr_source_value": {
+      "constant": "provider"
+     },
+     "value_source_value": {
+      "column": "provider"
+     },
+     "value_as_string": {
+      "column": "provider"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "index"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "latitude",
+      "not_empty": true
+     }
+    ]
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "index"
+   },
+   "geom_source_coding": {
+    "constant": "ODHF index (serial number)"
+   },
+   "geom_name": {
+    "fallback": [
+     "facility_name",
+     "index"
+    ]
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "longitude",
+     "lat": "latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  },
+  "where": [
+   {
+    "column": "latitude",
+    "not_empty": true
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www150.statcan.gc.ca/n1/en/pub/13-26-0001/2020001/ODHF_v1.1.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Open Government Licence - Canada (page text; no URL read from the page)"
+ ]
+}

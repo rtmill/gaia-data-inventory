@@ -1,0 +1,122 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_npl_site_boundaries",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_epa_npl_site_boundaries"
+ },
+ "schema:name": "NPL Superfund Site Boundaries (EPA)",
+ "schema:version": "2026-11-19",
+ "schema:license": [
+  "https://creativecommons.org/publicdomain/mark/1.0/"
+ ],
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "arcgis_featureserver",
+  "gaia:url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/FAC_Superfund_Site_Boundaries_EPA_Public/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_npl_site_boundaries/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_npl_site_boundaries"
+  },
+  "schema:dateModified": "2026-11-19"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "multipolygon",
+ "gaia:labelColumn": "SITE_NAME",
+ "gaia:files": [
+  {
+   "gaia:path": "rows0.geojson",
+   "gaia:sha256": "f950cf31c6222d5eebdbbe55de939d472f822743c1c5f5aee18946afa7d4cc8b"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_npl_site_boundaries/var/EPA_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EPA_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_npl_site_boundaries/var/SITE_NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "SITE_NAME",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "EPA_ID"
+   },
+   "geom_source_coding": {
+    "constant": "EPA NPL EPA_ID"
+   },
+   "geom_name": {
+    "column": "SITE_NAME"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-19",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/FAC_Superfund_Site_Boundaries_EPA_Public/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+  }
+ ]
+}

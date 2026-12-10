@@ -1,0 +1,303 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ng_grid3_settlement_extents_v4_1"
+ },
+ "schema:name": "GRID3 NGA - Settlement Extents v4.1",
+ "schema:version": "v4.1",
+ "schema:url": "https://data.grid3.org/datasets/GRID3::grid3-nga-settlement-extents-v4-1/about",
+ "schema:license": [
+  "https://creativecommons.org/licenses/by-sa/4.0/"
+ ],
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "GRID3"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2026-08-01",
+  "gaia:end": "2026-08-31"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "arcgis_featureserver",
+  "gaia:url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_settlement_extents_v4_1/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "polygon",
+ "gaia:files": [
+  {
+   "gaia:path": "settlement_extents_v4_1.geojson"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/block_id",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "block_id",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/extent_type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "extent_type",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ng_grid3_settlement_extents_v4_1"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-08-01"
+     },
+     "attr_source_value": {
+      "constant": "extent_type"
+     },
+     "value_source_value": {
+      "column": "extent_type"
+     },
+     "value_as_string": {
+      "column": "extent_type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "block_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/building_count",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "building_count",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "ng_grid3_settlement_extents_v4_1"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-08-01"
+     },
+     "attr_source_value": {
+      "constant": "building_count"
+     },
+     "value_source_value": {
+      "column": "building_count"
+     },
+     "value_as_number": {
+      "column": "building_count"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "block_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/building_area_sum",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "building_area_sum",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float4",
+   "gaia:attachesTo": [
+    "ng_grid3_settlement_extents_v4_1"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-08-01"
+     },
+     "attr_source_value": {
+      "constant": "building_area_sum"
+     },
+     "value_source_value": {
+      "column": "building_area_sum"
+     },
+     "value_as_number": {
+      "column": "building_area_sum"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "block_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/ndvi_mean",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ndvi_mean",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ng_grid3_settlement_extents_v4_1"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-08-01"
+     },
+     "attr_source_value": {
+      "constant": "ndvi_mean"
+     },
+     "value_source_value": {
+      "column": "ndvi_mean"
+     },
+     "value_as_number": {
+      "column": "ndvi_mean"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "block_id"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ng_grid3_settlement_extents_v4_1/var/building_count_density",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "building_count_density",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "ng_grid3_settlement_extents_v4_1"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-08-01"
+     },
+     "attr_source_value": {
+      "constant": "building_count_density"
+     },
+     "value_source_value": {
+      "column": "building_count_density"
+     },
+     "value_as_number": {
+      "column": "building_count_density"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "block_id"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "block_id"
+   },
+   "geom_source_coding": {
+    "constant": "GRID3 block_id"
+   },
+   "geom_name": {
+    "column": "block_id"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20"
+}

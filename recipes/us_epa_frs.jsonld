@@ -1,0 +1,349 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_epa_frs_national_single"
+ },
+ "schema:name": "FRS facilities, national single CSV (NATIONAL_SINGLE.CSV)",
+ "schema:version": "file of 2026-11-04",
+ "schema:url": "https://www.epa.gov/frs/frs-facilities-state-single-file-csv-download",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "US EPA"
+ },
+ "gaia:representation": "vector",
+ "gaia:updateFrequency": "monthly",
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://ordsext.epa.gov/FLA/www3/state_files/national_single.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4269"
+ },
+ "gaia:geometryType": "point",
+ "gaia:files": [
+  {
+   "gaia:path": "NATIONAL_SINGLE.CSV"
+  }
+ ],
+ "gaia:read": {
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "quote": "\"",
+  "columns_as_text": [
+   "REGISTRY_ID",
+   "FIPS_CODE",
+   "POSTAL_CODE",
+   "CENSUS_BLOCK_CODE",
+   "HUC_CODE"
+  ]
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/REGISTRY_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "REGISTRY_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "int8"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/PRIMARY_NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PRIMARY_NAME",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/SITE_TYPE_NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "SITE_TYPE_NAME",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_frs_national_single"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "CREATE_DATE",
+      "date_format": "DD-MON-YY"
+     },
+     "attr_source_value": {
+      "constant": "SITE_TYPE_NAME"
+     },
+     "value_source_value": {
+      "column": "SITE_TYPE_NAME"
+     },
+     "value_as_string": {
+      "column": "SITE_TYPE_NAME"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "REGISTRY_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/FEDERAL_FACILITY_CODE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FEDERAL_FACILITY_CODE",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_frs_national_single"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "CREATE_DATE",
+      "date_format": "DD-MON-YY"
+     },
+     "attr_source_value": {
+      "constant": "FEDERAL_FACILITY_CODE"
+     },
+     "value_source_value": {
+      "column": "FEDERAL_FACILITY_CODE"
+     },
+     "value_as_string": {
+      "column": "FEDERAL_FACILITY_CODE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "REGISTRY_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/ACCURACY_VALUE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ACCURACY_VALUE",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_epa_frs_national_single"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "CREATE_DATE",
+      "date_format": "DD-MON-YY"
+     },
+     "attr_source_value": {
+      "constant": "ACCURACY_VALUE"
+     },
+     "value_source_value": {
+      "column": "ACCURACY_VALUE"
+     },
+     "value_as_number": {
+      "column": "ACCURACY_VALUE"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "REGISTRY_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/COLLECT_DESC",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COLLECT_DESC",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_frs_national_single"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "CREATE_DATE",
+      "date_format": "DD-MON-YY"
+     },
+     "attr_source_value": {
+      "constant": "COLLECT_DESC"
+     },
+     "value_source_value": {
+      "column": "COLLECT_DESC"
+     },
+     "value_as_string": {
+      "column": "COLLECT_DESC"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "REGISTRY_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_frs_national_single/var/CONVEYOR",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "CONVEYOR",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_frs_national_single"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "CREATE_DATE",
+      "date_format": "DD-MON-YY"
+     },
+     "attr_source_value": {
+      "constant": "CONVEYOR"
+     },
+     "value_source_value": {
+      "column": "CONVEYOR"
+     },
+     "value_as_string": {
+      "column": "CONVEYOR"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "REGISTRY_ID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "REGISTRY_ID"
+   },
+   "geom_source_coding": {
+    "constant": "EPA FRS registry id"
+   },
+   "geom_name": {
+    "fallback": [
+     "PRIMARY_NAME",
+     "REGISTRY_ID"
+    ]
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "LONGITUDE83",
+     "lat": "LATITUDE83"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4269
+   }
+  },
+  "where": [
+   {
+    "column": "LATITUDE83",
+    "not_empty": true
+   },
+   {
+    "column": "LONGITUDE83",
+    "not_empty": true
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:conditionsOfAccess": [
+  "open"
+ ]
+}

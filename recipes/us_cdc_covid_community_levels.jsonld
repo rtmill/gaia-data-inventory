@@ -1,0 +1,244 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cdc_covid_community_levels"
+ },
+ "schema:name": "COVID-19 Community Levels by County (CDC, archived)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.cdc.gov/api/views/3nnm-4jni/rows.csv?accessType=DOWNLOAD"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "data.csv",
+   "gaia:sha256": "ab4aceb287e11bdd98589b1d983ea5e929ff627b568d2e50b448d69f66ec6b57"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels/var/COVID-19%20community%20level",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COVID-19 community level",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "COVID-19 community level"
+     },
+     "value_source_value": {
+      "column": "covid-19_community_level"
+     },
+     "value_as_string": {
+      "column": "covid-19_community_level"
+     },
+     "attr_start_date": {
+      "column": "date_updated",
+      "date_format": "YYYY-MM-DD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "county_fips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels/var/COVID-19%20cases%20per%20100k%20(7-day)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COVID-19 cases per 100k (7-day)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "COVID-19 cases per 100k (7-day)"
+     },
+     "value_source_value": {
+      "column": "covid_cases_per_100k"
+     },
+     "value_as_number": {
+      "column": "covid_cases_per_100k"
+     },
+     "attr_start_date": {
+      "column": "date_updated",
+      "date_format": "YYYY-MM-DD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "county_fips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels/var/COVID-19%20hospital%20admissions%20per%20100k",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "COVID-19 hospital admissions per 100k",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "COVID-19 hospital admissions per 100k"
+     },
+     "value_source_value": {
+      "column": "covid_hospital_admissions_per_100k"
+     },
+     "value_as_number": {
+      "column": "covid_hospital_admissions_per_100k"
+     },
+     "attr_start_date": {
+      "column": "date_updated",
+      "date_format": "YYYY-MM-DD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "county_fips"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cdc_covid_community_levels/var/Inpatient%20bed%20utilization%20(COVID,%20percent)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Inpatient bed utilization (COVID, percent)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Inpatient bed utilization (COVID, percent)"
+     },
+     "value_source_value": {
+      "column": "covid_inpatient_bed_utilization"
+     },
+     "value_as_number": {
+      "column": "covid_inpatient_bed_utilization"
+     },
+     "attr_start_date": {
+      "column": "date_updated",
+      "date_format": "YYYY-MM-DD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "county_fips"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.cdc.gov/api/views/3nnm-4jni/rows.csv?accessType=DOWNLOAD"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "county_fips"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Public Domain U.S. Government (Socrata view license USGOV_WORKS; https://www.usa.gov/government-works)"
+ ]
+}

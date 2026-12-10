@@ -1,0 +1,310 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_dataverse_acs_nycha_tract_nyc_rich"
+ },
+ "schema:name": "ACS and NYCHA public-housing census-tract analytical dataset, New York City (2,185 tracts): expanded ACS-NYCHA supporting file",
+ "schema:version": "Dataverse version 1 (released 2026-09-24)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Jesse Garana, independent researcher (Harvard Dataverse)"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/14252812?format=original"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "geoid"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "rich.csv",
+   "gaia:sha256": "010aacfae8c73a3df79a7c6a53e3585ee13958ed14a3cecac085122096d2ab9b"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/geoid",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "geoid",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/Total%20population%20%28ACS%20estimate%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Total population (ACS estimate)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "persons",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Total population (ACS estimate)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "value_source_value": {
+      "column": "total_pop_e"
+     },
+     "value_as_number": {
+      "column": "total_pop_e"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geoid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/Median%20household%20income%20%28ACS%20estimate%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median household income (ACS estimate)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "US dollars",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median household income (ACS estimate)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "value_source_value": {
+      "column": "median_hh_income_e"
+     },
+     "value_as_number": {
+      "column": "median_hh_income_e"
+     },
+     "unit_source_value": {
+      "constant": "US dollars"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geoid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/Poverty%20rate",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Poverty rate",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "proportion",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Poverty rate"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "value_source_value": {
+      "column": "poverty_rate"
+     },
+     "value_as_number": {
+      "column": "poverty_rate"
+     },
+     "unit_source_value": {
+      "constant": "proportion"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geoid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/Racial/ethnic%20diversity%20index",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Racial/ethnic diversity index",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Racial/ethnic diversity index"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "value_source_value": {
+      "column": "racial_ethnic_diversity_index"
+     },
+     "value_as_number": {
+      "column": "racial_ethnic_diversity_index"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geoid"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_acs_nycha_tract_nyc_rich/var/NYCHA%20presence%20in%20tract%20%28JCUA%20list%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NYCHA presence in tract (JCUA list)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "0/1",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "NYCHA presence in tract (JCUA list)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "value_source_value": {
+      "column": "nycha_presence_jcua"
+     },
+     "value_as_number": {
+      "column": "nycha_presence_jcua"
+     },
+     "unit_source_value": {
+      "constant": "0/1"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "geoid"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/14252812?format=original"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Harvard Dataverse dataset page, licence field: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0), read from https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/48IR3A on 2026-12-10"
+ ]
+}

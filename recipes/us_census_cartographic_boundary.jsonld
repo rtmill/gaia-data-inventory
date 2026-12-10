@@ -1,0 +1,227 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cb_2025_bg_500k"
+ },
+ "schema:name": "Cartographic Boundary File, block groups 2025, 1:500,000 (cb_2025_us_bg_500k)",
+ "schema:version": "2025",
+ "schema:url": "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Census Bureau"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2025",
+  "gaia:end": "2025"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_bg_500k.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4269"
+ },
+ "gaia:geometryType": "polygon",
+ "gaia:labelColumn": "NAMELSAD",
+ "gaia:placeKey": {
+  "system": "Census GEOID",
+  "vintage": "2025"
+ },
+ "gaia:boundaryLevel": "block group",
+ "gaia:files": [
+  {
+   "gaia:path": "cb_2025_us_bg_500k.shp",
+   "gaia:sha256": "ea189e05d817d70dd54995d3cdf699efd2826f79634cdeaeb68dca3bc2e56634"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "STATEFP",
+   "COUNTYFP",
+   "TRACTCE",
+   "BLKGRPCE",
+   "GEOID"
+  ]
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k/var/GEOID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GEOID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k/var/NAMELSAD",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "NAMELSAD",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k/var/ALAND",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ALAND",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int8",
+   "gaia:attachesTo": [
+    "us_cb_2025_bg_500k"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "ALAND"
+     },
+     "value_source_value": {
+      "column": "ALAND"
+     },
+     "value_as_number": {
+      "column": "ALAND"
+     },
+     "unit_source_value": {
+      "constant": "square meters"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cb_2025_bg_500k/var/AWATER",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "AWATER",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int8",
+   "gaia:attachesTo": [
+    "us_cb_2025_bg_500k"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "attr_source_value": {
+      "constant": "AWATER"
+     },
+     "value_source_value": {
+      "column": "AWATER"
+     },
+     "value_as_number": {
+      "column": "AWATER"
+     },
+     "unit_source_value": {
+      "constant": "square meters"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "GEOID"
+   },
+   "geom_source_coding": {
+    "constant": "GEOID"
+   },
+   "geom_name": {
+    "column": "NAMELSAD"
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:conditionsOfAccess": [
+  "public domain (US federal), as recorded by the inventory"
+ ]
+}

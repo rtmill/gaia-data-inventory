@@ -1,0 +1,278 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "eu_zenodo_lamasus_cap_payments_nuts3"
+ },
+ "schema:name": "LAMASUS policy payments database at NUTS3: FADN subsidy payments per hectare",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://zenodo.org/api/records/16096563/files/FADN_subsidies_NUTS3.txt/content"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "FADN_subsidies_NUTS3.txt",
+   "gaia:sha256": "a420075a67f1f8e8d4b9e95e616a8d5dd2e071908ca3b7412834b211545fa6f1"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/var/FADN%20SE605%20total%20subsidies%20excluding%20investments%20(EUR/ha)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FADN SE605 total subsidies excluding investments (EUR/ha)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2021_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FADN SE605 total subsidies excluding investments (EUR/ha)"
+     },
+     "value_source_value": {
+      "column": "SE605"
+     },
+     "value_as_number": {
+      "column": "SE605"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/var/FADN%20SE610%20total%20subsidies%20on%20crops%20(EUR/ha)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FADN SE610 total subsidies on crops (EUR/ha)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2021_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FADN SE610 total subsidies on crops (EUR/ha)"
+     },
+     "value_source_value": {
+      "column": "SE610"
+     },
+     "value_as_number": {
+      "column": "SE610"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/var/FADN%20SE615%20farm%20subsidies%20on%20livestock%20and%20livestock%20products%20(EUR/ha)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FADN SE615 farm subsidies on livestock and livestock products (EUR/ha)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2021_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FADN SE615 farm subsidies on livestock and livestock products (EUR/ha)"
+     },
+     "value_source_value": {
+      "column": "SE615"
+     },
+     "value_as_number": {
+      "column": "SE615"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/var/FADN%20SE621%20environmental%20subsidies%20(EUR/ha)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FADN SE621 environmental subsidies (EUR/ha)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2021_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FADN SE621 environmental subsidies (EUR/ha)"
+     },
+     "value_source_value": {
+      "column": "SE621"
+     },
+     "value_as_number": {
+      "column": "SE621"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/eu_zenodo_lamasus_cap_payments_nuts3/var/FADN%20SE622%20LFA%20subsidies%20(EUR/ha)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "FADN SE622 LFA subsidies (EUR/ha)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "eu_2021_nuts_gisco"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "FADN SE622 LFA subsidies (EUR/ha)"
+     },
+     "value_source_value": {
+      "column": "SE622"
+     },
+     "value_as_number": {
+      "column": "SE622"
+     },
+     "attr_start_date": {
+      "column": "year",
+      "date_format": "YYYY"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "NUTS_ID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://zenodo.org/api/records/16096563/files/FADN_subsidies_NUTS3.txt/content"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "CC BY 4.0 (Zenodo record)"
+ ]
+}

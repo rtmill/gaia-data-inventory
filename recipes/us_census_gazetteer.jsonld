@@ -1,0 +1,315 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_census_gazetteer_2026_tracts"
+ },
+ "schema:name": "U.S. Gazetteer Files 2026: census tracts (national)",
+ "schema:version": "2026 Gazetteer",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Census Bureau"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_tracts_national.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "delimiter": "|",
+  "columns_as_text": [
+   "GEOID"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "2026_Gaz_tracts_national.txt",
+   "gaia:sha256": "2f49db07e0826d5cd3f49339d0d4dc3457faf9a4032478e872c4167892346431"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/GEOID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GEOID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/Land%20area%20%28ALAND%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Land area (ALAND)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "square metres",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Land area (ALAND)"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "value_source_value": {
+      "column": "ALAND"
+     },
+     "value_as_number": {
+      "column": "ALAND"
+     },
+     "unit_source_value": {
+      "constant": "square metres"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/Water%20area%20%28AWATER%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Water area (AWATER)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "square metres",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Water area (AWATER)"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "value_source_value": {
+      "column": "AWATER"
+     },
+     "value_as_number": {
+      "column": "AWATER"
+     },
+     "unit_source_value": {
+      "constant": "square metres"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/Land%20area%20in%20square%20miles%20%28ALAND_SQMI%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Land area in square miles (ALAND_SQMI)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "square miles",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Land area in square miles (ALAND_SQMI)"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "value_source_value": {
+      "column": "ALAND_SQMI"
+     },
+     "value_as_number": {
+      "column": "ALAND_SQMI"
+     },
+     "unit_source_value": {
+      "constant": "square miles"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/Internal%20point%20latitude%20%28INTPTLAT%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Internal point latitude (INTPTLAT)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "degrees",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Internal point latitude (INTPTLAT)"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "value_source_value": {
+      "column": "INTPTLAT"
+     },
+     "value_as_number": {
+      "column": "INTPTLAT"
+     },
+     "unit_source_value": {
+      "constant": "degrees"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_gazetteer_2026_tracts/var/Internal%20point%20longitude%20%28INTPTLONG%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Internal point longitude (INTPTLONG)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "degrees",
+   "gaia:attachesTo": [
+    "us_2025_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Internal point longitude (INTPTLONG)"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     },
+     "value_source_value": {
+      "column": "INTPTLONG"
+     },
+     "value_as_number": {
+      "column": "INTPTLONG"
+     },
+     "unit_source_value": {
+      "constant": "degrees"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_tracts_national.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Census Bureau Gazetteer files page (https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html) read 2026-12-10: no licence text found; inventory class public_domain_us_federal"
+ ]
+}

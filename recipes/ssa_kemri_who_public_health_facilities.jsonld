@@ -1,0 +1,286 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "ssa_kemri_who_public_health_facilities"
+ },
+ "schema:name": "A spatial database of health facilities managed by the public health sector in sub-Saharan Africa",
+ "schema:version": "2026-11-20",
+ "schema:url": "https://www.who.int/publications/m/item/who-cds-gmp-2019-01",
+ "schema:license": [
+  "https://creativecommons.org/publicdomain/zero/1.0/"
+ ],
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2019",
+  "gaia:end": "2019"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.who.int/publications/m/item/who-cds-gmp-2019-01"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:crsAssumed": true,
+ "gaia:geometryType": "point",
+ "gaia:files": [
+  {
+   "gaia:path": "00 SSA MFL (130219).xlsx",
+   "gaia:layer": "SSA MFL",
+   "gaia:sha256": "222cb665fd5ead3ed971ff51a155e095148006be3b2852dbb6e4b133d2141d0c"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/var/Facility name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Facility name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/var/Country",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Country",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/var/Admin1",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Admin1",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/var/Facility type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Facility type",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ssa_kemri_who_public_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2019-07-16"
+     },
+     "attr_source_value": {
+      "constant": "Facility type"
+     },
+     "value_source_value": {
+      "column": "Facility type"
+     },
+     "value_as_string": {
+      "column": "Facility type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Country"
+       },
+       {
+        "column": "Admin1"
+       },
+       {
+        "column": "Facility name"
+       },
+       {
+        "column": "Lat"
+       },
+       {
+        "column": "Long"
+       }
+      ],
+      "separator": "|"
+     }
+    },
+    "where": [
+     {
+      "column": "Lat",
+      "not_empty": true
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/ssa_kemri_who_public_health_facilities/var/Ownership",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Ownership",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "ssa_kemri_who_public_health_facilities"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2019-07-16"
+     },
+     "attr_source_value": {
+      "constant": "Ownership"
+     },
+     "value_source_value": {
+      "column": "Ownership"
+     },
+     "value_as_string": {
+      "column": "Ownership"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "Country"
+       },
+       {
+        "column": "Admin1"
+       },
+       {
+        "column": "Facility name"
+       },
+       {
+        "column": "Lat"
+       },
+       {
+        "column": "Long"
+       }
+      ],
+      "separator": "|"
+     }
+    },
+    "where": [
+     {
+      "column": "Lat",
+      "not_empty": true
+     }
+    ]
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": true,
+  "select": {
+   "geom_source_value": {
+    "key": {
+     "parts": [
+      {
+       "column": "Country"
+      },
+      {
+       "column": "Admin1"
+      },
+      {
+       "column": "Facility name"
+      },
+      {
+       "column": "Lat"
+      },
+      {
+       "column": "Long"
+      }
+     ],
+     "separator": "|"
+    }
+   },
+   "geom_source_coding": {
+    "constant": "composite: Country|Admin1|Facility name|Lat|Long (no identifier in the file)"
+   },
+   "geom_name": {
+    "column": "Facility name"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "Long",
+     "lat": "Lat"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  },
+  "where": [
+   {
+    "column": "Lat",
+    "not_empty": true
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.who.int/publications/m/item/who-cds-gmp-2019-01"
+  }
+ ]
+}

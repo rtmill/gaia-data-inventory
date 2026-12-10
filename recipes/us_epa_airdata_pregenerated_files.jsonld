@@ -1,0 +1,390 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_epa_airdata_aqs_sites"
+ },
+ "schema:name": "AirData Site Listing (aqs_sites)",
+ "schema:version": "extraction 2026-06-26",
+ "schema:url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "US EPA"
+ },
+ "gaia:representation": "vector",
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://aqs.epa.gov/aqsweb/airdata/aqs_sites.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:placeKey": {
+  "system": "AQS site id (state-county-site)"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "aqs_sites.csv",
+   "gaia:sha256": "56b322f6a3d5368d055bce53d0988275c0b27fbcced3d57a6ce8f2e2b539e15a"
+  }
+ ],
+ "gaia:read": {
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "quote": "\"",
+  "columns_as_text": [
+   "State Code",
+   "County Code",
+   "Site Number",
+   "Zip Code"
+  ]
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/State_Code",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "State Code",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/County_Code",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "County Code",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/Site_Number",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Site Number",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/Elevation",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Elevation",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_epa_airdata_aqs_sites"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Site Established Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_end_date": {
+      "column": "Site Closed Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_source_value": {
+      "constant": "Elevation"
+     },
+     "value_source_value": {
+      "column": "Elevation"
+     },
+     "value_as_number": {
+      "column": "Elevation"
+     },
+     "unit_source_value": {
+      "constant": "m"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "State Code"
+       },
+       {
+        "column": "County Code"
+       },
+       {
+        "column": "Site Number"
+       }
+      ],
+      "separator": "-"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/Land_Use",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Land Use",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_airdata_aqs_sites"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Site Established Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_end_date": {
+      "column": "Site Closed Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_source_value": {
+      "constant": "Land Use"
+     },
+     "value_source_value": {
+      "column": "Land Use"
+     },
+     "value_as_string": {
+      "column": "Land Use"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "State Code"
+       },
+       {
+        "column": "County Code"
+       },
+       {
+        "column": "Site Number"
+       }
+      ],
+      "separator": "-"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/Location_Setting",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Location Setting",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_airdata_aqs_sites"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Site Established Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_end_date": {
+      "column": "Site Closed Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_source_value": {
+      "constant": "Location Setting"
+     },
+     "value_source_value": {
+      "column": "Location Setting"
+     },
+     "value_as_string": {
+      "column": "Location Setting"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "State Code"
+       },
+       {
+        "column": "County Code"
+       },
+       {
+        "column": "Site Number"
+       }
+      ],
+      "separator": "-"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_epa_airdata_aqs_sites/var/Datum",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Datum",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_epa_airdata_aqs_sites"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "column": "Site Established Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_end_date": {
+      "column": "Site Closed Date",
+      "date_format": "YYYY-MM-DD"
+     },
+     "attr_source_value": {
+      "constant": "Datum"
+     },
+     "value_source_value": {
+      "column": "Datum"
+     },
+     "value_as_string": {
+      "column": "Datum"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "State Code"
+       },
+       {
+        "column": "County Code"
+       },
+       {
+        "column": "Site Number"
+       }
+      ],
+      "separator": "-"
+     }
+    }
+   }
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "key": {
+     "parts": [
+      {
+       "column": "State Code"
+      },
+      {
+       "column": "County Code"
+      },
+      {
+       "column": "Site Number"
+      }
+     ],
+     "separator": "-"
+    }
+   },
+   "geom_source_coding": {
+    "constant": "AQS site id (state-county-site)"
+   },
+   "geom_name": {
+    "fallback": [
+     "Local Site Name",
+     "Address"
+    ]
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "Longitude",
+     "lat": "Latitude"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  },
+  "where": [
+   {
+    "column": "Latitude",
+    "not_empty": true
+   },
+   {
+    "column": "Longitude",
+    "not_empty": true
+   },
+   {
+    "column": "Latitude",
+    "not_equals": "0"
+   },
+   {
+    "column": "Longitude",
+    "not_equals": "0"
+   }
+  ]
+ },
+ "schema:dateModified": "2026-11-21",
+ "schema:conditionsOfAccess": [
+  "public_domain_us_federal"
+ ]
+}

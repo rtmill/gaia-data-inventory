@@ -1,0 +1,348 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_hud_public_housing_developments"
+ },
+ "schema:name": "Public Housing Developments (HUD eGIS)",
+ "schema:version": "not stated by the publisher",
+ "schema:url": "https://hudgis-hud.opendata.arcgis.com/datasets/public-housing-developments",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Department of Housing and Urban Development"
+ },
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2026-09-01",
+  "gaia:end": "2026-09-30"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "arcgis_featureserver",
+  "gaia:url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "PROJECT_NAME",
+ "gaia:files": [
+  {
+   "gaia:path": "public_housing_developments.geojson",
+   "gaia:sha256": "57e14d53aeabe4a888ad515122539aea6b0fa6a8fc5049426c6f404ff6b7a5b0"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/DEVELOPMENT_CODE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "DEVELOPMENT_CODE",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/PROJECT_NAME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PROJECT_NAME",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/TOTAL_DWELLING_UNITS",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TOTAL_DWELLING_UNITS",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_hud_public_housing_developments"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-09-01"
+     },
+     "attr_end_date": {
+      "constant": "2026-09-30"
+     },
+     "attr_source_value": {
+      "constant": "TOTAL_DWELLING_UNITS"
+     },
+     "value_source_value": {
+      "column": "TOTAL_DWELLING_UNITS"
+     },
+     "value_as_number": {
+      "column": "TOTAL_DWELLING_UNITS"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "DEVELOPMENT_CODE"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-4"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/TOTAL_OCCUPIED",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TOTAL_OCCUPIED",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_hud_public_housing_developments"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-09-01"
+     },
+     "attr_end_date": {
+      "constant": "2026-09-30"
+     },
+     "attr_source_value": {
+      "constant": "TOTAL_OCCUPIED"
+     },
+     "value_source_value": {
+      "column": "TOTAL_OCCUPIED"
+     },
+     "value_as_number": {
+      "column": "TOTAL_OCCUPIED"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "DEVELOPMENT_CODE"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-4"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/PEOPLE_TOTAL",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PEOPLE_TOTAL",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_hud_public_housing_developments"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-09-01"
+     },
+     "attr_end_date": {
+      "constant": "2026-09-30"
+     },
+     "attr_source_value": {
+      "constant": "PEOPLE_TOTAL"
+     },
+     "value_source_value": {
+      "column": "PEOPLE_TOTAL"
+     },
+     "value_as_number": {
+      "column": "PEOPLE_TOTAL"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "DEVELOPMENT_CODE"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-4"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/HH_INCOME",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "HH_INCOME",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_hud_public_housing_developments"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-09-01"
+     },
+     "attr_end_date": {
+      "constant": "2026-09-30"
+     },
+     "attr_source_value": {
+      "constant": "HH_INCOME"
+     },
+     "value_source_value": {
+      "column": "HH_INCOME"
+     },
+     "value_as_number": {
+      "column": "HH_INCOME"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "DEVELOPMENT_CODE"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-4"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_hud_public_housing_developments/var/RENT_PER_MONTH",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "RENT_PER_MONTH",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_hud_public_housing_developments"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-09-01"
+     },
+     "attr_end_date": {
+      "constant": "2026-09-30"
+     },
+     "attr_source_value": {
+      "constant": "RENT_PER_MONTH"
+     },
+     "value_source_value": {
+      "column": "RENT_PER_MONTH"
+     },
+     "value_as_number": {
+      "column": "RENT_PER_MONTH"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "DEVELOPMENT_CODE"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-4"
+   ]
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "DEVELOPMENT_CODE"
+   },
+   "geom_source_coding": {
+    "constant": "HUD development code"
+   },
+   "geom_name": {
+    "fallback": [
+     "PROJECT_NAME",
+     "DEVELOPMENT_CODE"
+    ]
+   }
+  }
+ },
+ "schema:dateModified": "2026-11-20",
+ "schema:conditionsOfAccess": [
+  "custom: a disclaimer of responsibility and accuracy, no licence URL"
+ ]
+}

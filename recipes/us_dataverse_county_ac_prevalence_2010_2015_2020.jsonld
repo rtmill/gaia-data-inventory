@@ -1,0 +1,359 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_dataverse_county_ac_prevalence_2020"
+ },
+ "schema:name": "County-level residential air conditioning prevalence (modelled), 2020, adjusted",
+ "schema:version": "Dataverse version 1 (released 2026-05-21)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Yoonjung Ahn, University of Kansas (Harvard Dataverse)"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/13916316?format=original"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "GEOID"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "ac2020.csv",
+   "gaia:sha256": "e2059655847c396efcb87bb3362cd342afcd2ae3300081edb2d42ac42c5f06ba"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/GEOID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "GEOID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/Central%20air%20conditioning%2C%20share%20of%20housing%20units",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Central air conditioning, share of housing units",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Central air conditioning, share of housing units"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Adjusted_Percentage"
+     },
+     "value_as_number": {
+      "column": "Adjusted_Percentage"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "ACtype",
+      "equals": "Central"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/No%20air%20conditioning%2C%20share%20of%20housing%20units",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "No air conditioning, share of housing units",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "No air conditioning, share of housing units"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Adjusted_Percentage"
+     },
+     "value_as_number": {
+      "column": "Adjusted_Percentage"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "ACtype",
+      "equals": "NoAC"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/Evaporative%20cooler%2C%20share%20of%20housing%20units",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Evaporative cooler, share of housing units",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Evaporative cooler, share of housing units"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Adjusted_Percentage"
+     },
+     "value_as_number": {
+      "column": "Adjusted_Percentage"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "ACtype",
+      "equals": "Evaporative Cooler"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/Other%20air%20conditioning%20type%2C%20share%20of%20housing%20units",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Other air conditioning type, share of housing units",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Other air conditioning type, share of housing units"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Adjusted_Percentage"
+     },
+     "value_as_number": {
+      "column": "Adjusted_Percentage"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "ACtype",
+      "equals": "Others"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_ac_prevalence_2020/var/Central%20air%20conditioning%2C%20housing%20units%20%28adjusted%20count%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Central air conditioning, housing units (adjusted count)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "housing units",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Central air conditioning, housing units (adjusted count)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "Adjusted_Count"
+     },
+     "value_as_number": {
+      "column": "Adjusted_Count"
+     },
+     "unit_source_value": {
+      "constant": "housing units"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "ACtype",
+      "equals": "Central"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/13916316?format=original"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Harvard Dataverse dataset page, licence field: CC0 1.0, read from https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/UNSKYC on 2026-12-10"
+ ]
+}

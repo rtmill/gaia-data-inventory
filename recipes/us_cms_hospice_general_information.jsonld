@@ -1,0 +1,264 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_cms_hospice_general_information_2026_11"
+ },
+ "schema:name": "Hospice - General Information (November 2026 release)",
+ "schema:version": "Nov2026",
+ "schema:url": "https://data.cms.gov/provider-data/dataset/yc9t-dgbk",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Centers for Medicare & Medicaid Services (CMS)"
+ },
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://data.cms.gov/provider-data/sites/default/files/resources/a41ea139a065bf901e922147ddda6ff2_1793909115/Hospice_General-Information_Nov2026.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "Hospice_General-Information_Nov2026.csv"
+  }
+ ],
+ "gaia:read": {
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "quote": "\"",
+  "columns_as_text": [
+   "CMS Certification Number (CCN)",
+   "ZIP Code",
+   "CMS Region"
+  ]
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/CMS_Certification_Number_(CCN)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "CMS Certification Number (CCN)",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/Facility_Name",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Facility Name",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/ZIP_Code",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ZIP Code",
+   "cdif:role": "Dimension",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/ownership_type",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ownership_type",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-05"
+     },
+     "attr_source_value": {
+      "constant": "ownership_type"
+     },
+     "value_source_value": {
+      "column": "Ownership Type"
+     },
+     "value_as_string": {
+      "column": "Ownership Type"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ZIP Code"
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    "-"
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/cms_region",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "cms_region",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "int4",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-05"
+     },
+     "attr_source_value": {
+      "constant": "cms_region"
+     },
+     "value_source_value": {
+      "column": "CMS Region"
+     },
+     "value_as_number": {
+      "column": "CMS Region"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ZIP Code"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/certification_date",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "certification_date",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-05"
+     },
+     "attr_source_value": {
+      "constant": "certification_date"
+     },
+     "value_source_value": {
+      "column": "Certification Date"
+     },
+     "value_as_string": {
+      "column": "Certification Date"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ZIP Code"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_cms_hospice_general_information_2026_11/var/hospice_ccn",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "hospice_ccn",
+   "cdif:role": "Attribute",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_start_date": {
+      "constant": "2026-11-05"
+     },
+     "attr_source_value": {
+      "constant": "hospice_ccn"
+     },
+     "value_source_value": {
+      "column": "CMS Certification Number (CCN)"
+     },
+     "value_as_string": {
+      "column": "CMS Certification Number (CCN)"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "ZIP Code"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-20"
+}

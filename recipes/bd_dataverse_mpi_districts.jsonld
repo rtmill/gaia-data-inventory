@@ -1,0 +1,519 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "bd_dataverse_mpi_districts"
+ },
+ "schema:name": "Bangladesh district MPI replication data: bd_districts_master.csv (64 districts)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/14304867"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "FINAL_RESEARCH_REPLICATION_PACKAGE/03_FINAL_ANALYTICAL_DATA/bd_districts_master.csv",
+   "gaia:sha256": "6d861c5a4988951990333743f5f7f4cfcc0bc8dfbf933a92acbe8a63e9d4c547"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts/var/MPI%202019%20(M0)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MPI 2019 (M0)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "cod_ab_bgd_adm2_ocha"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "MPI 2019 (M0)"
+     },
+     "value_source_value": {
+      "column": "MPI"
+     },
+     "value_as_number": {
+      "column": "MPI"
+     },
+     "attr_start_date": {
+      "constant": "2019-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2019-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "map": {
+         "column": "district",
+         "values": {
+          "Bagerhat": "BGD.004.001",
+          "Bandarban": "BGD.002.001",
+          "Barguna": "BGD.001.001",
+          "Barishal": "BGD.001.002",
+          "Bhola": "BGD.001.003",
+          "Bogura": "BGD.006.001",
+          "Brahmanbaria": "BGD.002.002",
+          "Chandpur": "BGD.002.003",
+          "Chattogram": "BGD.002.004",
+          "Chuadanga": "BGD.004.002",
+          "Cumilla": "BGD.002.005",
+          "Cox's Bazar": "BGD.002.006",
+          "Dhaka": "BGD.003.001",
+          "Dinajpur": "BGD.007.001",
+          "Faridpur": "BGD.003.002",
+          "Feni": "BGD.002.007",
+          "Gaibandha": "BGD.007.002",
+          "Gazipur": "BGD.003.003",
+          "Gopalganj": "BGD.003.004",
+          "Habiganj": "BGD.008.001",
+          "Joypurhat": "BGD.006.002",
+          "Jamalpur": "BGD.005.001",
+          "Jashore": "BGD.004.003",
+          "Jhalokati": "BGD.001.004",
+          "Jhenaidah": "BGD.004.004",
+          "Khagrachhari": "BGD.002.008",
+          "Khulna": "BGD.004.005",
+          "Kishoreganj": "BGD.003.005",
+          "Kurigram": "BGD.007.003",
+          "Kushtia": "BGD.004.006",
+          "Lakshmipur": "BGD.002.009",
+          "Lalmonirhat": "BGD.007.004",
+          "Madaripur": "BGD.003.006",
+          "Magura": "BGD.004.007",
+          "Manikganj": "BGD.003.007",
+          "Meherpur": "BGD.004.008",
+          "Maulvibazar": "BGD.008.002",
+          "Munshiganj": "BGD.003.008",
+          "Mymensingh": "BGD.005.002",
+          "Naogaon": "BGD.006.003",
+          "Narail": "BGD.004.009",
+          "Narayanganj": "BGD.003.009",
+          "Narsingdi": "BGD.003.010",
+          "Natore": "BGD.006.004",
+          "Chapainawabganj": "BGD.006.005",
+          "Netrokona": "BGD.005.003",
+          "Nilphamari": "BGD.007.005",
+          "Noakhali": "BGD.002.010",
+          "Pabna": "BGD.006.006",
+          "Panchagarh": "BGD.007.006",
+          "Patuakhali": "BGD.001.005",
+          "Pirojpur": "BGD.001.006",
+          "Rajshahi": "BGD.006.007",
+          "Rajbari": "BGD.003.011",
+          "Rangamati": "BGD.002.011",
+          "Rangpur": "BGD.007.007",
+          "Shariatpur": "BGD.003.012",
+          "Satkhira": "BGD.004.010",
+          "Sirajganj": "BGD.006.008",
+          "Sherpur": "BGD.005.004",
+          "Sunamganj": "BGD.008.003",
+          "Sylhet": "BGD.008.004",
+          "Tangail": "BGD.003.013",
+          "Thakurgaon": "BGD.007.008"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts/var/MPI%20headcount%20ratio%20H",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MPI headcount ratio H",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "cod_ab_bgd_adm2_ocha"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "MPI headcount ratio H"
+     },
+     "value_source_value": {
+      "column": "H_pct"
+     },
+     "value_as_number": {
+      "column": "H_pct"
+     },
+     "attr_start_date": {
+      "constant": "2019-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2019-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "map": {
+         "column": "district",
+         "values": {
+          "Bagerhat": "BGD.004.001",
+          "Bandarban": "BGD.002.001",
+          "Barguna": "BGD.001.001",
+          "Barishal": "BGD.001.002",
+          "Bhola": "BGD.001.003",
+          "Bogura": "BGD.006.001",
+          "Brahmanbaria": "BGD.002.002",
+          "Chandpur": "BGD.002.003",
+          "Chattogram": "BGD.002.004",
+          "Chuadanga": "BGD.004.002",
+          "Cumilla": "BGD.002.005",
+          "Cox's Bazar": "BGD.002.006",
+          "Dhaka": "BGD.003.001",
+          "Dinajpur": "BGD.007.001",
+          "Faridpur": "BGD.003.002",
+          "Feni": "BGD.002.007",
+          "Gaibandha": "BGD.007.002",
+          "Gazipur": "BGD.003.003",
+          "Gopalganj": "BGD.003.004",
+          "Habiganj": "BGD.008.001",
+          "Joypurhat": "BGD.006.002",
+          "Jamalpur": "BGD.005.001",
+          "Jashore": "BGD.004.003",
+          "Jhalokati": "BGD.001.004",
+          "Jhenaidah": "BGD.004.004",
+          "Khagrachhari": "BGD.002.008",
+          "Khulna": "BGD.004.005",
+          "Kishoreganj": "BGD.003.005",
+          "Kurigram": "BGD.007.003",
+          "Kushtia": "BGD.004.006",
+          "Lakshmipur": "BGD.002.009",
+          "Lalmonirhat": "BGD.007.004",
+          "Madaripur": "BGD.003.006",
+          "Magura": "BGD.004.007",
+          "Manikganj": "BGD.003.007",
+          "Meherpur": "BGD.004.008",
+          "Maulvibazar": "BGD.008.002",
+          "Munshiganj": "BGD.003.008",
+          "Mymensingh": "BGD.005.002",
+          "Naogaon": "BGD.006.003",
+          "Narail": "BGD.004.009",
+          "Narayanganj": "BGD.003.009",
+          "Narsingdi": "BGD.003.010",
+          "Natore": "BGD.006.004",
+          "Chapainawabganj": "BGD.006.005",
+          "Netrokona": "BGD.005.003",
+          "Nilphamari": "BGD.007.005",
+          "Noakhali": "BGD.002.010",
+          "Pabna": "BGD.006.006",
+          "Panchagarh": "BGD.007.006",
+          "Patuakhali": "BGD.001.005",
+          "Pirojpur": "BGD.001.006",
+          "Rajshahi": "BGD.006.007",
+          "Rajbari": "BGD.003.011",
+          "Rangamati": "BGD.002.011",
+          "Rangpur": "BGD.007.007",
+          "Shariatpur": "BGD.003.012",
+          "Satkhira": "BGD.004.010",
+          "Sirajganj": "BGD.006.008",
+          "Sherpur": "BGD.005.004",
+          "Sunamganj": "BGD.008.003",
+          "Sylhet": "BGD.008.004",
+          "Tangail": "BGD.003.013",
+          "Thakurgaon": "BGD.007.008"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts/var/MPI%20intensity%20A",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MPI intensity A",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "cod_ab_bgd_adm2_ocha"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "MPI intensity A"
+     },
+     "value_source_value": {
+      "column": "A_pct"
+     },
+     "value_as_number": {
+      "column": "A_pct"
+     },
+     "attr_start_date": {
+      "constant": "2019-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2019-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "map": {
+         "column": "district",
+         "values": {
+          "Bagerhat": "BGD.004.001",
+          "Bandarban": "BGD.002.001",
+          "Barguna": "BGD.001.001",
+          "Barishal": "BGD.001.002",
+          "Bhola": "BGD.001.003",
+          "Bogura": "BGD.006.001",
+          "Brahmanbaria": "BGD.002.002",
+          "Chandpur": "BGD.002.003",
+          "Chattogram": "BGD.002.004",
+          "Chuadanga": "BGD.004.002",
+          "Cumilla": "BGD.002.005",
+          "Cox's Bazar": "BGD.002.006",
+          "Dhaka": "BGD.003.001",
+          "Dinajpur": "BGD.007.001",
+          "Faridpur": "BGD.003.002",
+          "Feni": "BGD.002.007",
+          "Gaibandha": "BGD.007.002",
+          "Gazipur": "BGD.003.003",
+          "Gopalganj": "BGD.003.004",
+          "Habiganj": "BGD.008.001",
+          "Joypurhat": "BGD.006.002",
+          "Jamalpur": "BGD.005.001",
+          "Jashore": "BGD.004.003",
+          "Jhalokati": "BGD.001.004",
+          "Jhenaidah": "BGD.004.004",
+          "Khagrachhari": "BGD.002.008",
+          "Khulna": "BGD.004.005",
+          "Kishoreganj": "BGD.003.005",
+          "Kurigram": "BGD.007.003",
+          "Kushtia": "BGD.004.006",
+          "Lakshmipur": "BGD.002.009",
+          "Lalmonirhat": "BGD.007.004",
+          "Madaripur": "BGD.003.006",
+          "Magura": "BGD.004.007",
+          "Manikganj": "BGD.003.007",
+          "Meherpur": "BGD.004.008",
+          "Maulvibazar": "BGD.008.002",
+          "Munshiganj": "BGD.003.008",
+          "Mymensingh": "BGD.005.002",
+          "Naogaon": "BGD.006.003",
+          "Narail": "BGD.004.009",
+          "Narayanganj": "BGD.003.009",
+          "Narsingdi": "BGD.003.010",
+          "Natore": "BGD.006.004",
+          "Chapainawabganj": "BGD.006.005",
+          "Netrokona": "BGD.005.003",
+          "Nilphamari": "BGD.007.005",
+          "Noakhali": "BGD.002.010",
+          "Pabna": "BGD.006.006",
+          "Panchagarh": "BGD.007.006",
+          "Patuakhali": "BGD.001.005",
+          "Pirojpur": "BGD.001.006",
+          "Rajshahi": "BGD.006.007",
+          "Rajbari": "BGD.003.011",
+          "Rangamati": "BGD.002.011",
+          "Rangpur": "BGD.007.007",
+          "Shariatpur": "BGD.003.012",
+          "Satkhira": "BGD.004.010",
+          "Sirajganj": "BGD.006.008",
+          "Sherpur": "BGD.005.004",
+          "Sunamganj": "BGD.008.003",
+          "Sylhet": "BGD.008.004",
+          "Tangail": "BGD.003.013",
+          "Thakurgaon": "BGD.007.008"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/bd_dataverse_mpi_districts/var/MPI%202012-13",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "MPI 2012-13",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "cod_ab_bgd_adm2_ocha"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "MPI 2012-13"
+     },
+     "value_source_value": {
+      "column": "MPI_2012_13"
+     },
+     "value_as_number": {
+      "column": "MPI_2012_13"
+     },
+     "attr_start_date": {
+      "constant": "2012-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2013-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "map": {
+         "column": "district",
+         "values": {
+          "Bagerhat": "BGD.004.001",
+          "Bandarban": "BGD.002.001",
+          "Barguna": "BGD.001.001",
+          "Barishal": "BGD.001.002",
+          "Bhola": "BGD.001.003",
+          "Bogura": "BGD.006.001",
+          "Brahmanbaria": "BGD.002.002",
+          "Chandpur": "BGD.002.003",
+          "Chattogram": "BGD.002.004",
+          "Chuadanga": "BGD.004.002",
+          "Cumilla": "BGD.002.005",
+          "Cox's Bazar": "BGD.002.006",
+          "Dhaka": "BGD.003.001",
+          "Dinajpur": "BGD.007.001",
+          "Faridpur": "BGD.003.002",
+          "Feni": "BGD.002.007",
+          "Gaibandha": "BGD.007.002",
+          "Gazipur": "BGD.003.003",
+          "Gopalganj": "BGD.003.004",
+          "Habiganj": "BGD.008.001",
+          "Joypurhat": "BGD.006.002",
+          "Jamalpur": "BGD.005.001",
+          "Jashore": "BGD.004.003",
+          "Jhalokati": "BGD.001.004",
+          "Jhenaidah": "BGD.004.004",
+          "Khagrachhari": "BGD.002.008",
+          "Khulna": "BGD.004.005",
+          "Kishoreganj": "BGD.003.005",
+          "Kurigram": "BGD.007.003",
+          "Kushtia": "BGD.004.006",
+          "Lakshmipur": "BGD.002.009",
+          "Lalmonirhat": "BGD.007.004",
+          "Madaripur": "BGD.003.006",
+          "Magura": "BGD.004.007",
+          "Manikganj": "BGD.003.007",
+          "Meherpur": "BGD.004.008",
+          "Maulvibazar": "BGD.008.002",
+          "Munshiganj": "BGD.003.008",
+          "Mymensingh": "BGD.005.002",
+          "Naogaon": "BGD.006.003",
+          "Narail": "BGD.004.009",
+          "Narayanganj": "BGD.003.009",
+          "Narsingdi": "BGD.003.010",
+          "Natore": "BGD.006.004",
+          "Chapainawabganj": "BGD.006.005",
+          "Netrokona": "BGD.005.003",
+          "Nilphamari": "BGD.007.005",
+          "Noakhali": "BGD.002.010",
+          "Pabna": "BGD.006.006",
+          "Panchagarh": "BGD.007.006",
+          "Patuakhali": "BGD.001.005",
+          "Pirojpur": "BGD.001.006",
+          "Rajshahi": "BGD.006.007",
+          "Rajbari": "BGD.003.011",
+          "Rangamati": "BGD.002.011",
+          "Rangpur": "BGD.007.007",
+          "Shariatpur": "BGD.003.012",
+          "Satkhira": "BGD.004.010",
+          "Sirajganj": "BGD.006.008",
+          "Sherpur": "BGD.005.004",
+          "Sunamganj": "BGD.008.003",
+          "Sylhet": "BGD.008.004",
+          "Tangail": "BGD.003.013",
+          "Thakurgaon": "BGD.007.008"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/14304867"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "CC0 1.0 (Dataverse dataset licence field)"
+ ]
+}

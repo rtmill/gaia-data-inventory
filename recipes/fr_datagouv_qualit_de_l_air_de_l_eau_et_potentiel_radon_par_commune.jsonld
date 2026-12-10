@@ -1,0 +1,278 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune"
+ },
+ "schema:name": "Air quality, water quality and radon potential by French commune (monbilanlocal export)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://monbilanlocal.fr/open-data/communes_export.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "communes_export.csv"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/var/ATMO%20air%20quality%20index%20(1%20good%20to%208%20extremely%20bad)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ATMO air quality index (1 good to 8 extremely bad)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "fr_2025_communes_etalab"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "ATMO air quality index (1 good to 8 extremely bad)"
+     },
+     "value_source_value": {
+      "column": "indice_atmo"
+     },
+     "value_as_number": {
+      "column": "indice_atmo"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_insee"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/var/Drinking%20water%20nitrates%20(mg/L)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Drinking water nitrates (mg/L)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "fr_2025_communes_etalab"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Drinking water nitrates (mg/L)"
+     },
+     "value_source_value": {
+      "column": "nitrates"
+     },
+     "value_as_number": {
+      "column": "nitrates"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_insee"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/var/Drinking%20water%20hardness%20(French%20degrees)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Drinking water hardness (French degrees)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "fr_2025_communes_etalab"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Drinking water hardness (French degrees)"
+     },
+     "value_source_value": {
+      "column": "durete_eau"
+     },
+     "value_as_number": {
+      "column": "durete_eau"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_insee"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/var/Drinking%20water%20pH",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Drinking water pH",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "fr_2025_communes_etalab"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Drinking water pH"
+     },
+     "value_source_value": {
+      "column": "ph"
+     },
+     "value_as_number": {
+      "column": "ph"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_insee"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/fr_datagouv_qualit_de_l_air_de_l_eau_et_potentiel_radon_par_commune/var/Radon,%20estimated%20mean%20concentration%20(Bq/m3)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Radon, estimated mean concentration (Bq/m3)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "fr_2025_communes_etalab"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Radon, estimated mean concentration (Bq/m3)"
+     },
+     "value_source_value": {
+      "column": "radon_bq_m3"
+     },
+     "value_as_number": {
+      "column": "radon_bq_m3"
+     },
+     "attr_start_date": {
+      "constant": "2026-01-01"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "code_insee"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://monbilanlocal.fr/open-data/communes_export.csv"
+  }
+ ],
+ "gaia:read": {
+  "skip_lines": 3,
+  "columns_as_text": [
+   "code_insee"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Licence Ouverte / Etalab 2.0 (stated in the file's own header comment); data.gouv.fr API says lov2"
+ ]
+}

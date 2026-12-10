@@ -1,0 +1,293 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_dataverse_county_family_medicine_surgery_dyads"
+ },
+ "schema:name": "County-level public data for Family Medicine and General Surgery dyads (analysis file)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/14148970?format=original"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "rural_dyads_analysis_data.csv",
+   "gaia:sha256": "f78ff6dec4f3e369398d15a154038788e195cdc3d66b876ad5d12a577fbac807"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/var/Years%20of%20potential%20life%20lost%20before%2075,%202021%20(per%20100,000)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Years of potential life lost before 75, 2021 (per 100,000)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Years of potential life lost before 75, 2021 (per 100,000)"
+     },
+     "value_source_value": {
+      "column": "ypll_2021"
+     },
+     "value_as_number": {
+      "column": "ypll_2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/var/Social%20deprivation%20index,%202021",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Social deprivation index, 2021",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Social deprivation index, 2021"
+     },
+     "value_source_value": {
+      "column": "sdi_2021"
+     },
+     "value_as_number": {
+      "column": "sdi_2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/var/Poverty%20percent,%20all%20ages,%202021",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Poverty percent, all ages, 2021",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Poverty percent, all ages, 2021"
+     },
+     "value_source_value": {
+      "column": "poverty_pct_2021"
+     },
+     "value_as_number": {
+      "column": "poverty_pct_2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/var/Uninsured%20percent,%202021",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Uninsured percent, 2021",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Uninsured percent, 2021"
+     },
+     "value_source_value": {
+      "column": "uninsured_2021"
+     },
+     "value_as_number": {
+      "column": "uninsured_2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_county_family_medicine_surgery_dyads/var/Distance%20to%20nearest%20hospital,%202021%20(miles)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Distance to nearest hospital, 2021 (miles)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_county_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Distance to nearest hospital, 2021 (miles)"
+     },
+     "value_source_value": {
+      "column": "hospital_miles_2021"
+     },
+     "value_as_number": {
+      "column": "hospital_miles_2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/14148970?format=original"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "GEOID"
+  ]
+ },
+ "schema:conditionsOfAccess": [
+  "Harvard Dataverse dataset record, license field: CC0 1.0"
+ ]
+}

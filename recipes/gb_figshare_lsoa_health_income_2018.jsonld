@@ -1,0 +1,247 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "gb_figshare_lsoa_health_income_2018"
+ },
+ "schema:name": "LSOA-level estimates of health outcomes and household income, 2018 (Manchester, Sheffield, Cardiff, Glasgow)",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://ndownloader.figshare.com/files/29020923"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "lsoa.csv",
+   "gaia:sha256": "6a6b402d90c6cc950869467848b67a1280bcff85c05506ea2559426572bc7d0a"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018/var/Household%20net%20income%20per%20month%20(GBP,%20modelled)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Household net income per month (GBP, modelled)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "gb_2021_lsoa_ons"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Household net income per month (GBP, modelled)"
+     },
+     "value_source_value": {
+      "column": "Household_net_income_monthly"
+     },
+     "value_as_number": {
+      "column": "Household_net_income_monthly"
+     },
+     "attr_start_date": {
+      "constant": "2018-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2018-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LSOA_code"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018/var/Physical%20Component%20Summary",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Physical Component Summary",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "gb_2021_lsoa_ons"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Physical Component Summary"
+     },
+     "value_source_value": {
+      "column": "Physical_Component_Summary"
+     },
+     "value_as_number": {
+      "column": "Physical_Component_Summary"
+     },
+     "attr_start_date": {
+      "constant": "2018-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2018-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LSOA_code"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018/var/Mental%20Component%20Summary",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Mental Component Summary",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "gb_2021_lsoa_ons"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Mental Component Summary"
+     },
+     "value_source_value": {
+      "column": "Mental_Component_Summary"
+     },
+     "value_as_number": {
+      "column": "Mental_Component_Summary"
+     },
+     "attr_start_date": {
+      "constant": "2018-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2018-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LSOA_code"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/gb_figshare_lsoa_health_income_2018/var/Subjective%20wellbeing%20Likert%20score",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Subjective wellbeing Likert score",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "gb_2021_lsoa_ons"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Subjective wellbeing Likert score"
+     },
+     "value_source_value": {
+      "column": "Subjective_wellbeing_Likert_score"
+     },
+     "value_as_number": {
+      "column": "Subjective_wellbeing_Likert_score"
+     },
+     "attr_start_date": {
+      "constant": "2018-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2018-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "LSOA_code"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://ndownloader.figshare.com/files/29020923"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "No licence stated by the figshare record (license field empty)"
+ ]
+}

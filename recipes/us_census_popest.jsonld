@@ -1,0 +1,351 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_census_popest"
+ },
+ "schema:name": "County population estimates, Vintage 2025 (all data), 2020-2025",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "co-est2025-alldata.csv",
+   "gaia:sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/var/Resident%20population%20estimate%202021%20(Vintage%202025)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Resident population estimate 2021 (Vintage 2025)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2025_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Resident population estimate 2021 (Vintage 2025)"
+     },
+     "value_source_value": {
+      "column": "POPESTIMATE2021"
+     },
+     "value_as_number": {
+      "column": "POPESTIMATE2021"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2021-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE",
+        "pad": 2
+       },
+       {
+        "column": "COUNTY",
+        "pad": 3
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "SUMLEV",
+      "equals": "050"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/var/Resident%20population%20estimate%202022%20(Vintage%202025)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Resident population estimate 2022 (Vintage 2025)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2025_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Resident population estimate 2022 (Vintage 2025)"
+     },
+     "value_source_value": {
+      "column": "POPESTIMATE2022"
+     },
+     "value_as_number": {
+      "column": "POPESTIMATE2022"
+     },
+     "attr_start_date": {
+      "constant": "2022-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2022-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE",
+        "pad": 2
+       },
+       {
+        "column": "COUNTY",
+        "pad": 3
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "SUMLEV",
+      "equals": "050"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/var/Resident%20population%20estimate%202023%20(Vintage%202025)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Resident population estimate 2023 (Vintage 2025)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2025_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Resident population estimate 2023 (Vintage 2025)"
+     },
+     "value_source_value": {
+      "column": "POPESTIMATE2023"
+     },
+     "value_as_number": {
+      "column": "POPESTIMATE2023"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE",
+        "pad": 2
+       },
+       {
+        "column": "COUNTY",
+        "pad": 3
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "SUMLEV",
+      "equals": "050"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/var/Resident%20population%20estimate%202024%20(Vintage%202025)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Resident population estimate 2024 (Vintage 2025)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2025_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Resident population estimate 2024 (Vintage 2025)"
+     },
+     "value_source_value": {
+      "column": "POPESTIMATE2024"
+     },
+     "value_as_number": {
+      "column": "POPESTIMATE2024"
+     },
+     "attr_start_date": {
+      "constant": "2024-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2024-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE",
+        "pad": 2
+       },
+       {
+        "column": "COUNTY",
+        "pad": 3
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "SUMLEV",
+      "equals": "050"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_popest/var/Resident%20population%20estimate%202025%20(Vintage%202025)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Resident population estimate 2025 (Vintage 2025)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2025_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Resident population estimate 2025 (Vintage 2025)"
+     },
+     "value_source_value": {
+      "column": "POPESTIMATE2025"
+     },
+     "value_as_number": {
+      "column": "POPESTIMATE2025"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE",
+        "pad": 2
+       },
+       {
+        "column": "COUNTY",
+        "pad": 3
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "SUMLEV",
+      "equals": "050"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "STATE",
+   "COUNTY",
+   "SUMLEV"
+  ],
+  "encoding": "latin-1"
+ },
+ "schema:conditionsOfAccess": [
+  "Public domain, US federal work (inventory class public_domain_us_federal; no statement read on the page)"
+ ]
+}

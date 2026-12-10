@@ -21,7 +21,7 @@ The end point is a dataset that Gaia can load and join to patient locations. Get
 | 2. **Listed** | In the inventory, with a name, publisher and address, but nothing confirmed | A lead is looked at and kept (or ruled out), or someone adds a dataset they know |
 | 3. **Verified** | Still published, with its licence, years, geography and way of access confirmed, each with the link it was read from | Someone reads the publisher's pages |
 | 4. **Fully specified** | Its columns, the column that ties it to a map, which geography and vintage that is, and its geometry are recorded | Someone reads its metadata, or opens a file |
-| 5. **Recipe drafted** | A loading recipe is written in Gaia's recipe format: where to fetch it, how to map it, what each variable is | Someone writes it from the specification. *Not open yet: the working group is settling the recipe format ([gaiaCatalog #44](https://github.com/OHDSI/gaiaCatalog/pull/44))* |
+| 5. **Recipe drafted** | A loading recipe is written in Gaia's recipe format: where to fetch it, how to map it, what each variable is | Written and tested in the working group's recipe workspace and copied to [`recipes/`](recipes/README.md). *Drafts: the working group has not yet adopted the recipe format ([gaiaCatalog #44](https://github.com/OHDSI/gaiaCatalog/pull/44)); "tested" means a test database, not Gaia itself. Not open for contributions here yet* |
 | 6. **In the Gaia catalog** | The recipe has been tested and merged into [gaiaCatalog](https://github.com/OHDSI/gaiaCatalog); the dataset can be loaded | Gaia's maintainers, outside this repository |
 
 Each kind of work you can take on moves datasets one step along this path. Most datasets are still in the early stages:
@@ -29,7 +29,7 @@ Each kind of work you can take on moves datasets one step along this path. Most 
 <!-- state:start -->
 **As of 2026-11-19:** 823 datasets assessed, **645 verified** (Gold 157, Silver 488), Bronze 107, Browser needed 20, Failed 28. 15 file-verified; 37 with a schema record; 10 state their place-key vintage.
 
-**Where things stand:** 270 leads not yet looked at → 155 listed but unverified → 645 verified (94 of them on thin evidence) → 17 fully specified → 0 with a draft recipe → 35 in the Gaia catalog. Open work: 548 items; see it with `python scripts/queue.py`. **Ledger:** 12 contribution files from 1 contributor.
+**Where things stand:** 270 leads not yet looked at → 155 listed but unverified → 645 verified (94 of them on thin evidence) → 17 fully specified → 110 with a draft recipe → 35 in the Gaia catalog. Open work: 548 items; see it with `python scripts/queue.py`. **Ledger:** 12 contribution files from 1 contributor.
 <!-- state:end -->
 
 Browse it on the GIS site: **[Data Inventory](https://ohdsi.github.io/GIS/inventory.html)**.

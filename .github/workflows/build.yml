@@ -6,7 +6,7 @@ name: Build inventory
 on:
   push:
     branches: [main]
-    paths: ["ledger/**", "base/**", "scripts/**", "method/unit-vocabulary.csv", ".github/workflows/build.yml"]
+    paths: ["ledger/**", "base/**", "recipes/**", "scripts/**", "method/unit-vocabulary.csv", ".github/workflows/build.yml"]
   workflow_dispatch:
 
 permissions:

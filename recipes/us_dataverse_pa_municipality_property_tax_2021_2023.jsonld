@@ -1,0 +1,300 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_dataverse_pa_municipality_property_tax_2021_2023"
+ },
+ "schema:name": "Pennsylvania municipality-level property tax rates and housing indicators, 2021-2023",
+ "schema:version": "2026-12-10",
+ "gaia:representation": "table",
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://dataverse.harvard.edu/api/access/datafile/14282488?format=original"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "PA_Municipality_PropertyTax_2021-23.csv",
+   "gaia:sha256": "3b93c4beb54d9d4b44ae3517d53c03c6cb7080fc2f43fd743d0d8e092cf9676a"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/var/Effective%20property%20tax%20rate%20(percent)",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Effective property tax rate (percent)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2022_42_cousub_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Effective property tax rate (percent)"
+     },
+     "value_source_value": {
+      "column": "EffectiveRate"
+     },
+     "value_as_number": {
+      "column": "EffectiveRate"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/var/Total%20millage",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Total millage",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2022_42_cousub_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Total millage"
+     },
+     "value_source_value": {
+      "column": "TotalMillage"
+     },
+     "value_as_number": {
+      "column": "TotalMillage"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/var/Median%20home%20value",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median home value",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2022_42_cousub_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median home value"
+     },
+     "value_source_value": {
+      "column": "MedHomeValue"
+     },
+     "value_as_number": {
+      "column": "MedHomeValue"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/var/Median%20household%20income",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median household income",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2022_42_cousub_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median household income"
+     },
+     "value_source_value": {
+      "column": "MedHHIncome"
+     },
+     "value_as_number": {
+      "column": "MedHHIncome"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_dataverse_pa_municipality_property_tax_2021_2023/var/Housing%20cost%20burden",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Housing cost burden",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2022_42_cousub_tl"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Housing cost burden"
+     },
+     "value_source_value": {
+      "column": "HousingCostBurden"
+     },
+     "value_as_number": {
+      "column": "HousingCostBurden"
+     },
+     "attr_start_date": {
+      "constant": "2021-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "GEOID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "HousingCostBurden",
+      "not_equals": "#DIV/0!"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://dataverse.harvard.edu/api/access/datafile/14282488?format=original"
+  }
+ ],
+ "gaia:read": {
+  "columns_as_text": [
+   "GEOID"
+  ],
+  "encoding": "utf-8-sig"
+ },
+ "schema:conditionsOfAccess": [
+  "Harvard Dataverse dataset record, license field: CC0 1.0"
+ ]
+}

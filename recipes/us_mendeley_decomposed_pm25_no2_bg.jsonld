@@ -1,0 +1,333 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_mendeley_decomposed_pm25_bg_2000_2015"
+ },
+ "schema:name": "Spatially decomposed PM2.5 concentrations by census block group, US, 2000-2015 (PM2.5 file)",
+ "schema:version": "Mendeley Data version 1 (2020-08-30)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "Yuzhou Wang et al. (Mendeley Data)"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://data.mendeley.com/public-files/datasets/ckdvx3d3zc/files/b7431029-9516-4b69-a384-b2a88ffb6049/file_downloaded"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "blockgroup_id"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "PM2.5_blockgroup_decomposition_allyear.csv"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/blockgroup_id",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "blockgroup_id",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/PM2.5%20long-range%20component%2C%202015",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PM2.5 long-range component, 2015",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PM2.5 long-range component, 2015"
+     },
+     "attr_start_date": {
+      "constant": "2015-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     },
+     "value_source_value": {
+      "column": "long-range_15"
+     },
+     "value_as_number": {
+      "column": "long-range_15"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "blockgroup_id",
+        "pad": 12
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/PM2.5%20mid-range%20component%2C%202015",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PM2.5 mid-range component, 2015",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PM2.5 mid-range component, 2015"
+     },
+     "attr_start_date": {
+      "constant": "2015-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     },
+     "value_source_value": {
+      "column": "mid-range_15"
+     },
+     "value_as_number": {
+      "column": "mid-range_15"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "blockgroup_id",
+        "pad": 12
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/PM2.5%20neighborhood%20component%2C%202015",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PM2.5 neighborhood component, 2015",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PM2.5 neighborhood component, 2015"
+     },
+     "attr_start_date": {
+      "constant": "2015-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     },
+     "value_source_value": {
+      "column": "neighborhood_15"
+     },
+     "value_as_number": {
+      "column": "neighborhood_15"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "blockgroup_id",
+        "pad": 12
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/PM2.5%20near-source%20component%2C%202015",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PM2.5 near-source component, 2015",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PM2.5 near-source component, 2015"
+     },
+     "attr_start_date": {
+      "constant": "2015-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2015-12-31"
+     },
+     "value_source_value": {
+      "column": "near-source_15"
+     },
+     "value_as_number": {
+      "column": "near-source_15"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "blockgroup_id",
+        "pad": 12
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_mendeley_decomposed_pm25_bg_2000_2015/var/PM2.5%20long-range%20component%2C%202000",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "PM2.5 long-range component, 2000",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "ug/m3",
+   "gaia:attachesTo": [
+    "us_2020_bg_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "PM2.5 long-range component, 2000"
+     },
+     "attr_start_date": {
+      "constant": "2000-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2000-12-31"
+     },
+     "value_source_value": {
+      "column": "long-range_00"
+     },
+     "value_as_number": {
+      "column": "long-range_00"
+     },
+     "unit_source_value": {
+      "constant": "ug/m3"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "blockgroup_id",
+        "pad": 12
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://data.mendeley.com/public-files/datasets/ckdvx3d3zc/files/b7431029-9516-4b69-a384-b2a88ffb6049/file_downloaded"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Mendeley Data record, licence: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/legalcode), read from the DataCite record https://api.datacite.org/dois/10.17632/ckdvx3d3zc.1 on 2026-12-10"
+ ]
+}

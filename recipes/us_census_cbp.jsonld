@@ -1,0 +1,291 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_census_zbp_2023_totals"
+ },
+ "schema:name": "ZIP Code Business Patterns (ZBP) 2023: totals by ZIP code (County Business Patterns series)",
+ "schema:version": "CBP 2023 (page last revised June 16, 2025)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Census Bureau"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/zbp23totals.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "columns_as_text": [
+   "zip"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "zbp23totals.txt",
+   "gaia:sha256": "56ec8b5d71b380b8fb604ca90ebe32726f0dbfe93794522236b19f39b9c64745"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/var/zip",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "zip",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/var/Number%20of%20establishments%2C%20ZIP%20code%20%28CBP%202023%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Number of establishments, ZIP code (CBP 2023)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "establishments",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Number of establishments, ZIP code (CBP 2023)"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "est"
+     },
+     "value_as_number": {
+      "column": "est"
+     },
+     "unit_source_value": {
+      "constant": "establishments"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     },
+     "placeKey": {
+      "system": "ZIP code (postal; not a ZCTA)"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/var/Employment%20during%20the%20week%20of%20March%2012%2C%20ZIP%20code%20%28CBP%202023%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Employment during the week of March 12, ZIP code (CBP 2023)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "persons",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Employment during the week of March 12, ZIP code (CBP 2023)"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "emp"
+     },
+     "value_as_number": {
+      "column": "emp"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     },
+     "qualifier_source_value": {
+      "column": "emp_nf"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     },
+     "placeKey": {
+      "system": "ZIP code (postal; not a ZCTA)"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/var/First%20quarter%20payroll%2C%20ZIP%20code%20%28CBP%202023%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "First quarter payroll, ZIP code (CBP 2023)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "First quarter payroll, ZIP code (CBP 2023)"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "qp1"
+     },
+     "value_as_number": {
+      "column": "qp1"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     },
+     "placeKey": {
+      "system": "ZIP code (postal; not a ZCTA)"
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_census_zbp_2023_totals/var/Annual%20payroll%2C%20ZIP%20code%20%28CBP%202023%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Annual payroll, ZIP code (CBP 2023)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_2020_zcta_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Annual payroll, ZIP code (CBP 2023)"
+     },
+     "attr_start_date": {
+      "constant": "2023-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2023-12-31"
+     },
+     "value_source_value": {
+      "column": "ap"
+     },
+     "value_as_number": {
+      "column": "ap"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "zip"
+       }
+      ]
+     },
+     "placeKey": {
+      "system": "ZIP code (postal; not a ZCTA)"
+     }
+    }
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/zbp23totals.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "Census Bureau CBP 2023 data page (https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html) read 2026-12-10: statistical product with a disclosure review statement (DRB CBDRB-FY25-0158); no licence text found; inventory class public_domain_us_federal"
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_noaa_storm_events"
+ },
+ "schema:name": "Storm Events Database, details 2025",
+ "schema:version": "not stated by the publisher",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "NOAA"
+ },
+ "schema:url": "https://www.ncei.noaa.gov/stormevents/",
+ "gaia:representation": "vector",
+ "gaia:validity": {
+  "gaia:start": "2025-01-01",
+  "gaia:end": "2025-12-31"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events"
+  },
+  "schema:dateModified": "2026-11-20"
+ },
+ "geosparql:crs": {
+  "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+ },
+ "gaia:crsAssumed": true,
+ "gaia:geometryType": "point",
+ "gaia:labelColumn": "EVENT_TYPE",
+ "gaia:read": {
+  "encoding": "utf-8"
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "StormEvents_details-ftp_v1.0_d2025_c20261119.csv",
+   "gaia:sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9"
+  }
+ ],
+ "gaia:geomSpec": {
+  "distinct": false,
+  "select": {
+   "geom_source_value": {
+    "column": "EVENT_ID"
+   },
+   "geom_source_coding": {
+    "constant": "NWS Storm Events EVENT_ID"
+   },
+   "geom_name": {
+    "column": "EVENT_TYPE"
+   },
+   "geom_local_value": {
+    "point_from": {
+     "lon": "BEGIN_LON",
+     "lat": "BEGIN_LAT"
+    }
+   },
+   "geom_local_epsg": {
+    "constant": 4326
+   }
+  }
+ },
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/EVENT_ID",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EVENT_ID",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/EVENT_TYPE",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "EVENT_TYPE",
+   "cdif:role": "Descriptor",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/DeathsDirect",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "DeathsDirect",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_noaa_storm_events"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "DeathsDirect"
+     },
+     "value_source_value": {
+      "column": "DEATHS_DIRECT"
+     },
+     "value_as_number": {
+      "column": "DEATHS_DIRECT"
+     },
+     "attr_start_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "BEGIN_YEARMONTH"
+        },
+        {
+         "column": "BEGIN_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "attr_end_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "END_YEARMONTH"
+        },
+        {
+         "column": "END_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "EVENT_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/InjuriesDirect",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "InjuriesDirect",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "gaia:attachesTo": [
+    "us_noaa_storm_events"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "InjuriesDirect"
+     },
+     "value_source_value": {
+      "column": "INJURIES_DIRECT"
+     },
+     "value_as_number": {
+      "column": "INJURIES_DIRECT"
+     },
+     "attr_start_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "BEGIN_YEARMONTH"
+        },
+        {
+         "column": "BEGIN_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "attr_end_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "END_YEARMONTH"
+        },
+        {
+         "column": "END_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "EVENT_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/DamagePropertyText",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "DamagePropertyText",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_noaa_storm_events"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "DamagePropertyText"
+     },
+     "value_source_value": {
+      "column": "DAMAGE_PROPERTY"
+     },
+     "value_as_string": {
+      "column": "DAMAGE_PROPERTY"
+     },
+     "attr_start_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "BEGIN_YEARMONTH"
+        },
+        {
+         "column": "BEGIN_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "attr_end_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "END_YEARMONTH"
+        },
+        {
+         "column": "END_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "EVENT_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/TornadoFScale",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "TornadoFScale",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "varchar",
+   "gaia:attachesTo": [
+    "us_noaa_storm_events"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "TornadoFScale"
+     },
+     "value_source_value": {
+      "column": "TOR_F_SCALE"
+     },
+     "value_as_string": {
+      "column": "TOR_F_SCALE"
+     },
+     "attr_start_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "BEGIN_YEARMONTH"
+        },
+        {
+         "column": "BEGIN_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "attr_end_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "END_YEARMONTH"
+        },
+        {
+         "column": "END_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "EVENT_ID"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_noaa_storm_events/var/ThunderstormWindMagnitude",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "ThunderstormWindMagnitude",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "knot",
+   "gaia:attachesTo": [
+    "us_noaa_storm_events"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "ThunderstormWindMagnitude"
+     },
+     "value_source_value": {
+      "column": "MAGNITUDE"
+     },
+     "value_as_number": {
+      "column": "MAGNITUDE"
+     },
+     "attr_start_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "BEGIN_YEARMONTH"
+        },
+        {
+         "column": "BEGIN_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "attr_end_date": {
+      "key": {
+       "parts": [
+        {
+         "column": "END_YEARMONTH"
+        },
+        {
+         "column": "END_DAY",
+         "pad": 2
+        }
+       ]
+      },
+      "date_format": "YYYYMMDD"
+     },
+     "unit_source_value": {
+      "constant": "knot"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "EVENT_ID"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "EVENT_TYPE",
+      "equals": "Thunderstorm Wind"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-11-21",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "inventory class public_domain_us_federal; no licence statement in the README or the format PDF"
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_usda_ers_sram_2025_tract_characteristics"
+ },
+ "schema:name": "Food Access Research Atlas, 2025 SNAP-authorized Retailer Access Map (SRAM): general tract characteristics",
+ "schema:version": "SRAM initial release July 2026 (page: last updated 7/27/2026)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Department of Agriculture, Economic Research Service"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download_unzip",
+  "gaia:url": "https://www.ers.usda.gov/media/29395/2025-snap-authorized-retailer-access-map-sram-data.zip"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "encoding": "latin-1",
+  "columns_as_text": [
+   "CensusTract20"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "SRAM General Tract Characteristics Data.csv",
+   "gaia:sha256": "0fa5e5beabda30637f4dea8c149abd3e650ab83a1c6378278292db0b2ba4a134"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/CensusTract20",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "CensusTract20",
+   "cdif:role": "UnitIdentifier",
+   "cdif:physicalDataType": "varchar"
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/Population%2C%20Census%202020%20%28POP2020%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Population, Census 2020 (POP2020)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "persons",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Population, Census 2020 (POP2020)"
+     },
+     "attr_start_date": {
+      "constant": "2020-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2020-12-31"
+     },
+     "value_source_value": {
+      "column": "POP2020"
+     },
+     "value_as_number": {
+      "column": "POP2020"
+     },
+     "unit_source_value": {
+      "constant": "persons"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CensusTract20",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/Poverty%20rate%20%28PovertyRate%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Poverty rate (PovertyRate)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "percent",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Poverty rate (PovertyRate)"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "value_source_value": {
+      "column": "PovertyRate"
+     },
+     "value_as_number": {
+      "column": "PovertyRate"
+     },
+     "unit_source_value": {
+      "constant": "percent"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CensusTract20",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/Median%20family%20income%20%28MedianFamilyIncome%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Median family income (MedianFamilyIncome)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "US dollars",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Median family income (MedianFamilyIncome)"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "value_source_value": {
+      "column": "MedianFamilyIncome"
+     },
+     "value_as_number": {
+      "column": "MedianFamilyIncome"
+     },
+     "unit_source_value": {
+      "constant": "US dollars"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CensusTract20",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/Low-income%20tract%20flag%20%28LowIncomeTracts%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Low-income tract flag (LowIncomeTracts)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "0/1",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Low-income tract flag (LowIncomeTracts)"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "value_source_value": {
+      "column": "LowIncomeTracts"
+     },
+     "value_as_number": {
+      "column": "LowIncomeTracts"
+     },
+     "unit_source_value": {
+      "constant": "0/1"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CensusTract20",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usda_ers_sram_2025_tract_characteristics/var/Housing%20units%20with%20SNAP%20benefits%20%28TractSNAP%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Housing units with SNAP benefits (TractSNAP)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "housing units",
+   "gaia:attachesTo": [
+    "us_2020_tract_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Housing units with SNAP benefits (TractSNAP)"
+     },
+     "attr_start_date": {
+      "constant": "2025-01-01"
+     },
+     "attr_end_date": {
+      "constant": "2025-12-31"
+     },
+     "value_source_value": {
+      "column": "TractSNAP"
+     },
+     "value_as_number": {
+      "column": "TractSNAP"
+     },
+     "unit_source_value": {
+      "constant": "housing units"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "CensusTract20",
+        "pad": 11
+       }
+      ]
+     }
+    }
+   },
+   "gaia:missing": [
+    ""
+   ]
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.ers.usda.gov/media/29395/2025-snap-authorized-retailer-access-map-sram-data.zip"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "USDA ERS Food Access Research Atlas download page (https://www.ers.usda.gov/data-products/food-access-research-atlas/download-the-data) read 2026-12-10: no licence text found in the page text; inventory class public_domain_us_federal"
+ ]
+}

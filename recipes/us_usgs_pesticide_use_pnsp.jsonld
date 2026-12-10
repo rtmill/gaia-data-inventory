@@ -1,0 +1,379 @@
+{
+ "@context": {
+  "schema": "http://schema.org/",
+  "cdif": "https://w3id.org/cdif/",
+  "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+  "geocr": "http://mlcommons.org/croissant/geocr/",
+  "geosparql": "http://www.opengis.net/ont/geosparql#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "spdx": "http://spdx.org/rdf/terms#",
+  "gaia": "https://w3id.org/ohdsi/gaia/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim",
+ "@type": [
+  "schema:Dataset"
+ ],
+ "schema:identifier": {
+  "@type": [
+   "schema:PropertyValue"
+  ],
+  "schema:propertyID": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+  },
+  "schema:value": "us_usgs_pnsp_epest_county_2019_prelim"
+ },
+ "schema:name": "Preliminary estimated annual agricultural pesticide use for counties of the conterminous United States, 2019",
+ "schema:version": "USGS data release 10.5066/P9EDTHQL (published 2021-09-24)",
+ "gaia:representation": "table",
+ "schema:publisher": {
+  "@type": [
+   "schema:Organization"
+  ],
+  "schema:name": "U.S. Geological Survey, National Water-Quality Assessment, Pesticide National Synthesis Project"
+ },
+ "gaia:retrieval": {
+  "gaia:method": "download",
+  "gaia:url": "https://www.sciencebase.gov/catalog/file/get/6081a924d34e8564d68661a1?f=__disk__08%2F42%2Fcd%2F0842cdac3a7d8b5056645a4dc08d1da96ad4e0b7"
+ },
+ "schema:subjectOf": {
+  "dcterms:conformsTo": [
+   {
+    "@id": "https://w3id.org/cdif/core/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/discovery/2.0"
+   },
+   {
+    "@id": "https://w3id.org/cdif/data_description/2.0"
+   },
+   {
+    "@id": "https://w3id.org/ohdsi/gaia/recipe/0.2"
+   }
+  ],
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/metadata",
+  "@type": [
+   "schema:Dataset"
+  ],
+  "schema:additionalType": [
+   {
+    "@id": "dcat:CatalogRecord"
+   }
+  ],
+  "schema:about": {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim"
+  },
+  "schema:dateModified": "2026-12-10"
+ },
+ "gaia:read": {
+  "delimiter": "\t",
+  "columns_as_text": [
+   "STATE_FIPS_CODE",
+   "COUNTY_FIPS_CODE"
+  ]
+ },
+ "gaia:files": [
+  {
+   "gaia:path": "EPest_2019.txt",
+   "gaia:sha256": "85a08cb232fc0b02aee4d526fc30d2d774410a1f932017784181fd681865c9ff"
+  }
+ ],
+ "schema:variableMeasured": [
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/var/Glyphosate%20use%2C%20high%20estimate%20%28county%2C%202019%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Glyphosate use, high estimate (county, 2019)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "kg",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Glyphosate use, high estimate (county, 2019)"
+     },
+     "attr_start_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "value_source_value": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "value_as_number": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "unit_source_value": {
+      "constant": "kg"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE_FIPS_CODE"
+       },
+       {
+        "column": "COUNTY_FIPS_CODE"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "COMPOUND",
+      "equals": "GLYPHOSATE"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/var/Glyphosate%20use%2C%20low%20estimate%20%28county%2C%202019%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Glyphosate use, low estimate (county, 2019)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "kg",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Glyphosate use, low estimate (county, 2019)"
+     },
+     "attr_start_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "value_source_value": {
+      "column": "EPEST_LOW_KG"
+     },
+     "value_as_number": {
+      "column": "EPEST_LOW_KG"
+     },
+     "unit_source_value": {
+      "constant": "kg"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE_FIPS_CODE"
+       },
+       {
+        "column": "COUNTY_FIPS_CODE"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "COMPOUND",
+      "equals": "GLYPHOSATE"
+     }
+    ]
+   },
+   "gaia:missing": [
+    ""
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/var/Atrazine%20use%2C%20high%20estimate%20%28county%2C%202019%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Atrazine use, high estimate (county, 2019)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "kg",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Atrazine use, high estimate (county, 2019)"
+     },
+     "attr_start_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "value_source_value": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "value_as_number": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "unit_source_value": {
+      "constant": "kg"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE_FIPS_CODE"
+       },
+       {
+        "column": "COUNTY_FIPS_CODE"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "COMPOUND",
+      "equals": "ATRAZINE"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/var/2%2C4-D%20use%2C%20high%20estimate%20%28county%2C%202019%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "2,4-D use, high estimate (county, 2019)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "kg",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "2,4-D use, high estimate (county, 2019)"
+     },
+     "attr_start_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "value_source_value": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "value_as_number": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "unit_source_value": {
+      "constant": "kg"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE_FIPS_CODE"
+       },
+       {
+        "column": "COUNTY_FIPS_CODE"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "COMPOUND",
+      "equals": "2,4-D"
+     }
+    ]
+   }
+  },
+  {
+   "@id": "https://w3id.org/ohdsi/gaia/recipe/us_usgs_pnsp_epest_county_2019_prelim/var/Chlorpyrifos%20use%2C%20high%20estimate%20%28county%2C%202019%29",
+   "@type": [
+    "schema:PropertyValue",
+    "cdi:InstanceVariable"
+   ],
+   "schema:name": "Chlorpyrifos use, high estimate (county, 2019)",
+   "cdif:role": "Measure",
+   "cdif:physicalDataType": "float8",
+   "schema:unitCode": "kg",
+   "gaia:attachesTo": [
+    "us_2020_county_cb"
+   ],
+   "gaia:attrSpec": {
+    "select": {
+     "attr_source_value": {
+      "constant": "Chlorpyrifos use, high estimate (county, 2019)"
+     },
+     "attr_start_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "attr_end_date": {
+      "column": "YEAR",
+      "date_format": "YYYY"
+     },
+     "value_source_value": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "value_as_number": {
+      "column": "EPEST_HIGH_KG"
+     },
+     "unit_source_value": {
+      "constant": "kg"
+     }
+    },
+    "join": {
+     "key": {
+      "parts": [
+       {
+        "column": "STATE_FIPS_CODE"
+       },
+       {
+        "column": "COUNTY_FIPS_CODE"
+       }
+      ]
+     }
+    },
+    "where": [
+     {
+      "column": "COMPOUND",
+      "equals": "CHLORPYRIFOS"
+     }
+    ]
+   }
+  }
+ ],
+ "schema:dateModified": "2026-12-10",
+ "schema:distribution": [
+  {
+   "@type": [
+    "schema:DataDownload"
+   ],
+   "schema:contentUrl": "https://www.sciencebase.gov/catalog/file/get/6081a924d34e8564d68661a1?f=__disk__08%2F42%2Fcd%2F0842cdac3a7d8b5056645a4dc08d1da96ad4e0b7"
+  }
+ ],
+ "schema:conditionsOfAccess": [
+  "USGS ScienceBase item 6081a924d34e8564d68661a1 (FGDC metadata Metadata_EPest_county_estimates_2019.xml): access constraints \"none\", use constraints \"none\"; read 2026-12-10"
+ ]
+}
